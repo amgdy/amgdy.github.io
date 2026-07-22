@@ -14,6 +14,8 @@ export class Greeting extends Component {
                     src="https://github.com/amgdy.png?size=800"
                     height="240"
                     width="240"
+                    loading="eager"
+                    decoding="async"
                 />
                 <h1 className="greeting-name" id="greeting-heading">Ahmed Magdy</h1>
                 <p className="greeting-welcome">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 test('renders Ahmed Magdy current professional profile', () => {
@@ -59,4 +59,19 @@ test('renders Cloud AI Career Stack as the complete career history', () => {
     'https://www.itworx.com/'
   );
   expect(screen.queryByRole('group', { name: 'Career design preview' })).not.toBeInTheDocument();
+});
+
+test('scrolls down to career history and back to the top from the floating cue', () => {
+  const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Scroll to career history' }));
+
+  expect(scrollTo).toHaveBeenCalledWith({ behavior: 'smooth', top: 0 });
+  expect(document.getElementById('career')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
+
+  expect(scrollTo).toHaveBeenLastCalledWith({ behavior: 'smooth', top: 0 });
+  expect(screen.getByRole('button', { name: 'Scroll to career history' })).toBeInTheDocument();
 });

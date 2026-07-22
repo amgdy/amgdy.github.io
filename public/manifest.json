@@ -1,6 +1,8 @@
 {
   "short_name": "Ahmed Magdy",
   "name": "Ahmed Magdy | Senior Cloud & AI Apps Solution Engineer",
+  "description": "Professional profile and career history for Ahmed Magdy, a Senior Cloud & AI Apps Solution Engineer at Microsoft.",
+  "id": "/",
   "icons": [
     {
       "src": "favicon.svg",
@@ -23,8 +25,11 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "lang": "en",
+  "categories": ["business", "productivity", "technology"],
   "theme_color": "#2e4057",
   "background_color": "#ffffff"
 }

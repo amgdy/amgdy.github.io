@@ -11,7 +11,7 @@ const foundationTenures = careerEntries.slice(4);
 export class CareerCloudAiStack extends Component {
     render() {
         return (
-            <section className="career-cloud-stack" aria-labelledby="career-cloud-stack-heading">
+            <section id="career" className="career-cloud-stack" aria-labelledby="career-cloud-stack-heading">
                 <header className="career-cloud-stack-header">
                     <div>
                         <p>CAREER://PRODUCTION/ARCHITECTURE</p>
