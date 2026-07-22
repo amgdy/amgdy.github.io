@@ -21,7 +21,7 @@ export class CareerSkillRiver extends Component {
                         <p>CAPABILITIES ACROSS TIME</p>
                         <h2 id="career-skill-river-heading">Skill Evolution River</h2>
                     </div>
-                    <p>Technical depth and leadership streams converge in cloud-native AI application engineering.</p>
+                    <p>Technical depth and leadership streams converge in cloud-native AI solution engineering.</p>
                 </header>
                 <div className="career-skill-river-map">
                     <svg viewBox="0 0 1000 570" role="img" aria-label="Five professional skill streams converging into the current role">

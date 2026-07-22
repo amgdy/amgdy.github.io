@@ -2,6 +2,7 @@ import {
     FaArrowRight,
     FaBrain,
     FaCloud,
+    FaCode,
     FaCodeBranch,
     FaExternalLinkAlt,
     FaGithub,
@@ -10,6 +11,7 @@ import {
     FaServer,
     FaStackOverflow,
 } from 'react-icons/fa';
+import { VscCopilot } from 'react-icons/vsc';
 import './professional-presence.css';
 
 const projects = [
@@ -43,7 +45,9 @@ export const ProfessionalPresence = () => (
                 </div>
                 <ul aria-label="Current areas of focus">
                     <li><FaBrain aria-hidden="true" /> Production AI applications</li>
-                    <li><FaRobot aria-hidden="true" /> Agentic systems</li>
+                    <li><VscCopilot aria-hidden="true" /> GitHub Copilot &amp; AI-assisted development</li>
+                    <li><FaRobot aria-hidden="true" /> Agentic coding loops</li>
+                    <li><FaCode aria-hidden="true" /> Vibe coding &amp; rapid prototyping</li>
                     <li><FaServer aria-hidden="true" /> Model serving</li>
                     <li><FaCloud aria-hidden="true" /> Cloud-native modernization</li>
                 </ul>

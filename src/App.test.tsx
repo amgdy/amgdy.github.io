@@ -6,6 +6,7 @@ import { getCareerYears } from './utils/career-duration';
 test('renders Ahmed Magdy current professional profile', () => {
   render(<App />);
 
+  expect(document.title).toBe('Ahmed Magdy | Senior Cloud & AI Apps Solution Engineer');
   expect(screen.getByRole('heading', { level: 1, name: 'Ahmed Magdy' })).toBeInTheDocument();
   const welcome = screen.getByText(/Greetings!/);
   expect(welcome).toHaveTextContent('مَرْحَبًا - Greetings!');
@@ -70,7 +71,7 @@ test('shows current focus, verified public work, and a contact action', () => {
   const presence = screen.getByRole('region', { name: 'Writing, Talks & Open Source' });
   expect(within(presence).getByRole('heading', { name: 'Current Focus' })).toBeInTheDocument();
   expect(within(presence).getByRole('list', { name: 'Current areas of focus' })).toHaveTextContent(
-    'Production AI applications Agentic systems Model serving Cloud-native modernization'
+    'Production AI applications GitHub Copilot & AI-assisted development Agentic coding loops Vibe coding & rapid prototyping Model serving Cloud-native modernization'
   );
   expect(within(presence).getByRole('link', { name: 'View GitHub Copilot Insights Dashboard on GitHub' })).toHaveAttribute(
     'href',
@@ -82,7 +83,7 @@ test('shows current focus, verified public work, and a contact action', () => {
   );
 });
 
-test('rounds career duration up from January 2004', () => {
+test('rounds career duration up from 2004', () => {
   expect(getCareerYears(new Date(2004, 0, 1))).toBe(1);
   expect(getCareerYears(new Date(2026, 11, 31))).toBe(23);
   expect(getCareerYears(new Date(2027, 0, 1))).toBe(24);
