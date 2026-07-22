@@ -1,0 +1,206 @@
+.career-skill-river {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 72px 24px 104px;
+    color: var(--color-ink);
+    text-align: left;
+}
+
+.career-skill-river-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 410px);
+    align-items: end;
+    gap: 36px;
+}
+
+.career-skill-river-header p {
+    margin: 0;
+}
+
+.career-skill-river-header > div > p {
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-skill-river-header h2 {
+    margin: 0;
+    font-size: 47px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.career-skill-river-header > p {
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.career-skill-river-map {
+    margin-top: 32px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background:
+        linear-gradient(rgba(46, 64, 87, 0.05) 1px, transparent 1px) 0 0 / 100% 57px,
+        #f8f9fb;
+}
+
+.career-skill-river-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.career-skill-stream path {
+    fill: none;
+    stroke-width: 22;
+    stroke-linecap: round;
+    opacity: 0.84;
+}
+
+.career-skill-stream circle {
+    stroke: var(--color-surface);
+    stroke-width: 4;
+}
+
+.career-skill-stream text,
+.career-skill-company text,
+.career-skill-now {
+    fill: var(--color-ink);
+    font-family: Aptos, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.career-skill-stream--engineering path,
+.career-skill-stream--engineering circle { stroke: #2e4057; fill: #2e4057; }
+.career-skill-stream--leadership path,
+.career-skill-stream--leadership circle { stroke: #80381a; fill: #80381a; }
+.career-skill-stream--cloud path,
+.career-skill-stream--cloud circle { stroke: #39727b; fill: #39727b; }
+.career-skill-stream--customer path,
+.career-skill-stream--customer circle { stroke: #aa6f2f; fill: #aa6f2f; }
+.career-skill-stream--ai path,
+.career-skill-stream--ai circle { stroke: #6e4b68; fill: #6e4b68; }
+
+.career-skill-convergence {
+    fill: rgba(128, 56, 26, 0.16);
+    stroke: var(--color-accent);
+    stroke-width: 4;
+    filter: url(#career-skill-glow);
+    animation: career-skill-pulse 2200ms ease-in-out infinite;
+}
+
+.career-skill-convergence-core {
+    fill: var(--color-accent);
+}
+
+.career-skill-now {
+    fill: var(--color-accent);
+    font-size: 10px;
+}
+
+.career-skill-axis,
+.career-skill-company line {
+    stroke: var(--color-ink);
+    stroke-width: 2;
+}
+
+.career-skill-company text {
+    fill: var(--color-ink-soft);
+    font-size: 10px;
+}
+
+.career-skill-chapters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-skill-chapters > li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border-left: 1px solid var(--color-border);
+}
+
+.career-skill-chapters > li:first-child {
+    border-left: 0;
+}
+
+.career-skill-chapters img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.career-skill-chapters strong,
+.career-skill-chapters span {
+    display: block;
+}
+
+.career-skill-chapters strong {
+    font-size: 13px;
+    line-height: 1.25;
+}
+
+.career-skill-chapters span {
+    margin-top: 5px;
+    color: var(--color-ink-soft);
+    font-size: 10px;
+}
+
+@keyframes career-skill-pulse {
+    50% { transform: scale(1.14); transform-origin: 900px 300px; }
+}
+
+@media screen and (max-width: 768px) {
+    .career-skill-river {
+        padding: 56px 18px 82px;
+    }
+
+    .career-skill-river-header {
+        display: block;
+    }
+
+    .career-skill-river-header h2 {
+        font-size: 37px;
+    }
+
+    .career-skill-river-header > p {
+        margin-top: 16px;
+    }
+
+    .career-skill-river-map {
+        overflow-x: auto;
+    }
+
+    .career-skill-river-map svg {
+        width: 760px;
+    }
+
+    .career-skill-chapters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .career-skill-chapters > li:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .career-skill-chapters > li:nth-child(n + 3) {
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-skill-convergence {
+        animation: none;
+    }
+}

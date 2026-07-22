@@ -1,0 +1,196 @@
+.career-elevation {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 72px 24px 104px;
+    color: var(--color-ink);
+    text-align: left;
+}
+
+.career-elevation-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 390px);
+    align-items: end;
+    gap: 36px;
+}
+
+.career-elevation-header p {
+    margin: 0;
+}
+
+.career-elevation-header > div > p {
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-elevation-header h2 {
+    margin: 0;
+    font-size: 47px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.career-elevation-header > p {
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.career-elevation-map {
+    margin-top: 32px;
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background:
+        linear-gradient(rgba(46, 64, 87, 0.055) 1px, transparent 1px) 0 0 / 100% 55px,
+        linear-gradient(90deg, rgba(46, 64, 87, 0.055) 1px, transparent 1px) 0 0 / 80px 100%;
+}
+
+.career-elevation-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.career-elevation-area {
+    fill: url(#career-elevation-fill);
+}
+
+.career-elevation-contour {
+    fill: none;
+    stroke: rgba(46, 64, 87, 0.15);
+    stroke-width: 2;
+}
+
+.career-elevation-route-bed,
+.career-elevation-route {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.career-elevation-route-bed {
+    stroke: var(--color-surface);
+    stroke-width: 12;
+}
+
+.career-elevation-route {
+    stroke: var(--color-accent);
+    stroke-width: 5;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation: career-elevation-climb 1600ms 180ms ease-out forwards;
+}
+
+.career-elevation-point line {
+    stroke: rgba(46, 64, 87, 0.15);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+}
+
+.career-elevation-point circle {
+    fill: var(--color-surface);
+    stroke: var(--color-ink);
+    stroke-width: 4;
+}
+
+.career-elevation-point--company circle {
+    stroke: var(--color-accent);
+    stroke-width: 6;
+}
+
+.career-elevation-point text,
+.career-elevation-base-label,
+.career-elevation-summit-label {
+    fill: var(--color-ink);
+    font-family: Aptos, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-elevation-base-label,
+.career-elevation-summit-label {
+    fill: var(--color-accent);
+    font-size: 10px;
+}
+
+.career-elevation-log {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 22px 0 0;
+    padding: 0;
+    border-top: 2px solid var(--color-ink);
+    list-style: none;
+}
+
+.career-elevation-log > li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+    padding: 15px 16px;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.career-elevation-log time {
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.career-elevation-log span {
+    display: block;
+    color: var(--color-ink-soft);
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.career-elevation-log p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+@keyframes career-elevation-climb {
+    to { stroke-dashoffset: 0; }
+}
+
+@media screen and (max-width: 768px) {
+    .career-elevation {
+        padding: 56px 18px 82px;
+    }
+
+    .career-elevation-header {
+        display: block;
+    }
+
+    .career-elevation-header h2 {
+        font-size: 37px;
+    }
+
+    .career-elevation-header > p {
+        margin-top: 16px;
+    }
+
+    .career-elevation-map {
+        overflow-x: auto;
+    }
+
+    .career-elevation-map svg {
+        width: 760px;
+    }
+
+    .career-elevation-log {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-elevation-route {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}

@@ -1,0 +1,262 @@
+.career-spine {
+    margin: 0 auto;
+    max-width: 1080px;
+    padding: 72px 24px 96px;
+    text-align: left;
+}
+
+.career-spine-range {
+    margin: 0 0 10px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.career-spine > h2 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.career-spine-timeline {
+    position: relative;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-spine-timeline::before {
+    position: absolute;
+    top: 38px;
+    bottom: 38px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-1px);
+    background: var(--color-accent);
+    content: '';
+}
+
+.career-spine-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-height: 160px;
+}
+
+.career-spine-entry::before {
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 2px;
+    background: var(--color-accent);
+    content: '';
+}
+
+.career-spine-entry:nth-child(odd)::before {
+    left: calc(50% + 38px);
+}
+
+.career-spine-entry:nth-child(even)::before {
+    right: calc(50% + 38px);
+}
+
+.career-spine-logo-frame {
+    z-index: 1;
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    height: 76px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 20px rgba(46, 64, 87, 0.12);
+}
+
+.career-spine-logo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.career-spine-details {
+    min-width: 0;
+    padding: 22px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 20px rgba(46, 64, 87, 0.08);
+}
+
+.career-spine-entry:nth-child(odd) .career-spine-details {
+    grid-column: 3;
+}
+
+.career-spine-entry:nth-child(even) .career-spine-details {
+    grid-column: 1;
+    text-align: right;
+}
+
+.career-spine-details h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.career-spine-details h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.career-spine-details h3 a:hover,
+.career-spine-details h3 a:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.career-spine-details h3 svg {
+    flex: 0 0 auto;
+    font-size: 12px;
+}
+
+.career-spine-details ul {
+    display: grid;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-spine-details li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 24px;
+    gap: 12px;
+    align-items: start;
+    padding: 9px 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.career-spine-details time {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.career-spine-entry:nth-child(even) .career-spine-details li {
+    grid-template-columns: 24px minmax(0, 1fr) 48px;
+}
+
+.career-spine-entry:nth-child(even) .career-spine-details time {
+    grid-column: 3;
+}
+
+.career-spine-entry:nth-child(even) .career-spine-details li > span:first-of-type {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.career-spine-country {
+    line-height: 1;
+    text-align: center;
+}
+
+.career-spine-country-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.career-spine-entry:nth-child(even) .career-spine-country {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+@media screen and (max-width: 768px) {
+    .career-spine {
+        padding: 56px 18px 72px;
+    }
+
+    .career-spine > h2 {
+        font-size: 30px;
+    }
+
+    .career-spine-timeline {
+        margin-top: 36px;
+    }
+
+    .career-spine-timeline::before {
+        top: 30px;
+        bottom: 30px;
+        left: 29px;
+        transform: none;
+    }
+
+    .career-spine-entry {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 16px;
+        min-height: 132px;
+    }
+
+    .career-spine-entry::before,
+    .career-spine-entry:nth-child(odd)::before,
+    .career-spine-entry:nth-child(even)::before {
+        right: auto;
+        left: 60px;
+        width: 16px;
+    }
+
+    .career-spine-logo-frame {
+        grid-column: 1;
+        height: 60px;
+    }
+
+    .career-spine-entry:nth-child(odd) .career-spine-details,
+    .career-spine-entry:nth-child(even) .career-spine-details {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 18px;
+        text-align: left;
+    }
+
+    .career-spine-details h3 {
+        font-size: 20px;
+    }
+
+    .career-spine-details li,
+    .career-spine-entry:nth-child(even) .career-spine-details li {
+        grid-template-columns: 44px minmax(0, 1fr) 24px;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .career-spine-entry:nth-child(even) .career-spine-details time {
+        grid-column: 1;
+    }
+
+    .career-spine-entry:nth-child(even) .career-spine-details li > span:first-of-type {
+        grid-column: 2;
+    }
+
+    .career-spine-entry:nth-child(even) .career-spine-country {
+        grid-column: 3;
+    }
+}

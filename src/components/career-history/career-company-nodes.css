@@ -1,0 +1,321 @@
+.career-nodes {
+    margin: 0 auto;
+    max-width: 1080px;
+    padding: 80px 24px 112px;
+    color: var(--color-ink);
+    text-align: left;
+}
+
+.career-nodes-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 350px);
+    align-items: end;
+    gap: 40px;
+    padding-bottom: 30px;
+    border-bottom: 3px solid var(--color-ink);
+}
+
+.career-nodes-header p {
+    margin: 0;
+}
+
+.career-nodes-header > div > p {
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.career-nodes-header h2 {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.career-nodes-header > p {
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.career-nodes-list {
+    position: relative;
+    margin: 42px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-nodes-list::before {
+    position: absolute;
+    top: 50px;
+    bottom: 50px;
+    left: 87px;
+    width: 3px;
+    background: linear-gradient(var(--color-accent) 0 37%, #aa6f2f 37% 46%, var(--color-ink) 46%);
+    content: '';
+}
+
+.career-node {
+    position: relative;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.career-node > button {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px 76px minmax(0, 1fr) auto 28px;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 122px;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.career-node > button:hover,
+.career-node > button:focus-visible,
+.career-node.is-open > button {
+    background: linear-gradient(90deg, rgba(128, 56, 26, 0.07), rgba(46, 64, 87, 0.025));
+}
+
+.career-node > button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+.career-node-index {
+    color: var(--color-ink-soft);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-node-logo {
+    display: grid;
+    width: 68px;
+    height: 68px;
+    place-items: center;
+    overflow: hidden;
+    border: 3px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px var(--color-accent), 0 8px 22px rgba(46, 64, 87, 0.15);
+}
+
+.career-node:nth-child(n + 3) .career-node-logo {
+    box-shadow: 0 0 0 3px var(--color-ink), 0 8px 22px rgba(46, 64, 87, 0.15);
+}
+
+.career-node-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.career-node-summary {
+    min-width: 0;
+}
+
+.career-node-summary > strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.career-node-summary > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--color-ink-soft);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.career-node-summary i {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+.career-node-count {
+    padding: 6px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.career-node-chevron {
+    color: var(--color-accent);
+    transition: transform 220ms ease;
+}
+
+.career-node.is-open .career-node-chevron {
+    transform: rotate(180deg);
+}
+
+.career-node-disclosure {
+    margin: -4px 20px 24px 138px;
+}
+
+.career-node-panel {
+    padding: 24px 28px;
+    border-left: 4px solid var(--color-accent);
+    background: #f6f7f9;
+}
+
+.career-node-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 15px;
+}
+
+.career-node-panel-heading > span {
+    color: var(--color-ink-soft);
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.career-node-panel-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.career-node-panel-heading a:hover,
+.career-node-panel-heading a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.career-node-panel ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-node-panel li {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding: 13px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.career-node-panel time {
+    color: var(--color-accent);
+    font-weight: 750;
+}
+
+.career-node-panel li p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.career-node-panel li strong {
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+@media screen and (max-width: 768px) {
+    .career-nodes {
+        padding: 58px 18px 84px;
+    }
+
+    .career-nodes-header {
+        display: block;
+    }
+
+    .career-nodes-header h2 {
+        font-size: 38px;
+    }
+
+    .career-nodes-header > p {
+        margin-top: 18px;
+    }
+
+    .career-nodes-list::before {
+        left: 45px;
+    }
+
+    .career-node > button {
+        grid-template-columns: 58px minmax(0, 1fr) 24px;
+        gap: 15px;
+        min-height: 120px;
+        padding: 18px 4px 18px 16px;
+    }
+
+    .career-node-index,
+    .career-node-count {
+        display: none;
+    }
+
+    .career-node-logo {
+        width: 58px;
+        height: 58px;
+    }
+
+    .career-node-summary > strong {
+        font-size: 19px;
+    }
+
+    .career-node-disclosure {
+        margin: -4px 0 22px 74px;
+    }
+
+    .career-node-panel {
+        padding: 20px 16px;
+    }
+
+    .career-node-panel-heading {
+        display: block;
+    }
+
+    .career-node-panel-heading a {
+        margin-top: 8px;
+    }
+
+    .career-node-panel li {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .career-node-panel li strong {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-node-chevron {
+        transition: none;
+    }
+}

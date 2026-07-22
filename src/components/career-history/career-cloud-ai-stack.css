@@ -1,0 +1,568 @@
+.career-cloud-stack {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 4px 24px 104px;
+    color: var(--color-ink);
+    text-align: left;
+}
+
+.career-cloud-stack-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 36px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--color-ink);
+    animation: career-cloud-stack-header-in 480ms ease-out both;
+}
+
+.career-cloud-stack-header p {
+    margin: 0 0 8px;
+    color: var(--color-accent);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.career-cloud-stack-header h2 {
+    margin: 0;
+    font-size: 47px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.career-cloud-stack-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px 18px;
+    color: var(--color-ink-soft);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.career-cloud-stack-status span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.career-cloud-stack-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f7c58;
+    box-shadow: 0 0 0 4px rgba(47, 124, 88, 0.13);
+    animation: career-cloud-stack-status-pulse 1800ms ease-in-out infinite;
+}
+
+.career-cloud-stack-workspace {
+    position: relative;
+    margin-top: 30px;
+    padding: 74px 32px 32px;
+    overflow: hidden;
+    border: 1px solid #9cabb9;
+    border-radius: 6px;
+    background:
+        linear-gradient(rgba(46, 64, 87, 0.045) 1px, transparent 1px) 0 0 / 100% 32px,
+        linear-gradient(90deg, rgba(46, 64, 87, 0.045) 1px, transparent 1px) 0 0 / 32px 100%,
+        #f4f7f9;
+    animation: career-cloud-stack-workspace-in 560ms 120ms ease-out both;
+}
+
+.career-cloud-stack-command {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-bottom: 1px solid #9cabb9;
+    background: var(--color-ink);
+    color: #dbe5ef;
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+}
+
+.career-cloud-stack-command span {
+    color: #f0a07d;
+}
+
+.career-cloud-stack-command code {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    animation: career-cloud-stack-command-in 680ms 360ms steps(8, end) both;
+}
+
+.career-cloud-stack-links {
+    position: absolute;
+    inset: 48px 0 0;
+    width: 100%;
+    height: calc(100% - 48px);
+    pointer-events: none;
+}
+
+.career-cloud-stack-links path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.career-cloud-stack-link-bed {
+    stroke: rgba(46, 64, 87, 0.17);
+    stroke-width: 9;
+}
+
+.career-cloud-stack-link-signal {
+    stroke: url(#career-cloud-link-gradient);
+    stroke-width: 3;
+    stroke-dasharray: 9 12;
+    animation: career-cloud-stack-flow 8s linear infinite;
+}
+
+.career-cloud-stack-packet {
+    fill: #ffffff;
+    stroke: var(--color-accent);
+    stroke-width: 4;
+    filter: drop-shadow(0 0 6px rgba(128, 56, 26, 0.7));
+}
+
+.career-cloud-stack-packet--two {
+    fill: #83c9b0;
+    stroke: #39727b;
+    filter: drop-shadow(0 0 6px rgba(57, 114, 123, 0.7));
+}
+
+.career-cloud-stack-packet--three {
+    fill: #f0a07d;
+}
+
+.career-cloud-stack-layer {
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    padding: 38px 24px 24px;
+    border: 1px solid rgba(46, 64, 87, 0.35);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 24px rgba(46, 64, 87, 0.07);
+    opacity: 0;
+    animation: career-cloud-stack-layer-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.career-cloud-stack-layer--ai {
+    margin-top: 0;
+}
+
+.career-cloud-stack-layer-label {
+    position: absolute;
+    top: -13px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.career-cloud-stack-layer--ai {
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 820px;
+    border-color: rgba(128, 56, 26, 0.55);
+    animation-delay: 940ms;
+}
+
+.career-cloud-stack-current {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.career-cloud-stack-current-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border: 1px solid rgba(128, 56, 26, 0.4);
+    border-radius: 6px;
+    background: rgba(128, 56, 26, 0.08);
+    color: var(--color-accent);
+    font-size: 34px;
+    animation: career-cloud-stack-ai-pulse 2400ms 1500ms ease-in-out infinite;
+}
+
+.career-cloud-stack-current div > span,
+.career-cloud-stack-service div > span {
+    color: var(--color-accent);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.career-cloud-stack-current h3 {
+    margin: 5px 0 0;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.career-cloud-stack-current p {
+    margin: 6px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.career-cloud-stack-current > strong {
+    padding: 6px 9px;
+    border-radius: 4px;
+    background: #2f7c58;
+    color: var(--color-surface);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 9px;
+    background-image: linear-gradient(100deg, #2f7c58 30%, #4f9d79 50%, #2f7c58 70%);
+    background-size: 220% 100%;
+    animation: career-cloud-stack-running 2600ms 1500ms linear infinite;
+}
+
+.career-cloud-stack-layer--cloud {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.45fr);
+    gap: 24px;
+    animation-delay: 700ms;
+}
+
+.career-cloud-stack-service {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding-right: 22px;
+    border-right: 1px dashed #9cabb9;
+}
+
+.career-cloud-stack-service > svg {
+    color: #39727b;
+    font-size: 45px;
+    animation: career-cloud-stack-azure-float 2600ms 1350ms ease-in-out infinite;
+}
+
+.career-cloud-stack-service h3 {
+    margin: 4px 0 0;
+    font-size: 22px;
+}
+
+.career-cloud-stack-service h3 a,
+.career-cloud-stack-layer--services h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.career-cloud-stack-service h3 svg,
+.career-cloud-stack-layer--services h3 svg {
+    flex: 0 0 auto;
+    font-size: 9px;
+}
+
+.career-cloud-stack-service p {
+    margin: 6px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 11px;
+}
+
+.career-cloud-stack-layer > ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-cloud-stack-layer--cloud > ol > li {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-border);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.career-cloud-stack-layer time {
+    color: var(--color-accent);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+}
+
+.career-cloud-stack-layer--services > ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.career-cloud-stack-layer--services {
+    animation-delay: 460ms;
+}
+
+.career-cloud-stack-layer--services > ol > li {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 11px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: #f7f9fa;
+    opacity: 0;
+    animation: career-cloud-stack-service-in 420ms ease-out forwards;
+}
+
+.career-cloud-stack-layer--services > ol > li:nth-child(1) {
+    animation-delay: 820ms;
+}
+
+.career-cloud-stack-layer--services > ol > li:nth-child(2) {
+    animation-delay: 920ms;
+}
+
+.career-cloud-stack-layer--services > ol > li:nth-child(3) {
+    animation-delay: 1020ms;
+}
+
+.career-cloud-stack-layer--services img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.career-cloud-stack-layer--services h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.career-cloud-stack-layer--services p {
+    margin: 5px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 10px;
+}
+
+.career-cloud-stack-layer--services ul {
+    margin: 8px 0 0;
+    padding: 0;
+    color: var(--color-ink-soft);
+    font-size: 10px;
+    line-height: 1.35;
+    list-style: none;
+}
+
+.career-cloud-stack-layer--services ul li + li {
+    margin-top: 4px;
+}
+
+.career-cloud-stack-layer--services > ol > li > span {
+    grid-column: 1 / -1;
+    color: var(--color-accent);
+    font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.career-cloud-stack-layer--foundation {
+    background: rgba(46, 64, 87, 0.96);
+    color: var(--color-surface);
+    animation-delay: 220ms;
+}
+
+.career-cloud-stack-layer--foundation > ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.career-cloud-stack-layer--foundation li {
+    position: relative;
+    padding: 16px;
+    background: var(--color-ink);
+}
+
+.career-cloud-stack-layer--foundation code {
+    color: #83c9b0;
+    font-size: 12px;
+}
+
+.career-cloud-stack-layer--foundation p {
+    margin: 8px 42px 0 0;
+    color: #dbe5ef;
+    font-size: 13px;
+}
+
+.career-cloud-stack-layer--foundation time {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: #f0a07d;
+}
+
+@keyframes career-cloud-stack-flow {
+    to { stroke-dashoffset: -210; }
+}
+
+@keyframes career-cloud-stack-header-in {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes career-cloud-stack-workspace-in {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes career-cloud-stack-command-in {
+    from { clip-path: inset(0 100% 0 0); opacity: 0; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes career-cloud-stack-layer-in {
+    from { transform: translateY(22px) scale(0.985); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes career-cloud-stack-service-in {
+    from { transform: translateX(-12px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes career-cloud-stack-status-pulse {
+    50% { box-shadow: 0 0 0 7px rgba(47, 124, 88, 0.04); }
+}
+
+@keyframes career-cloud-stack-ai-pulse {
+    50% {
+        transform: translateY(-3px);
+        box-shadow: 0 0 0 7px rgba(128, 56, 26, 0.06), 0 10px 24px rgba(128, 56, 26, 0.13);
+    }
+}
+
+@keyframes career-cloud-stack-running {
+    to { background-position: -220% 0; }
+}
+
+@keyframes career-cloud-stack-azure-float {
+    50% { transform: translateY(-4px); filter: drop-shadow(0 7px 6px rgba(57, 114, 123, 0.18)); }
+}
+
+@media screen and (max-width: 768px) {
+    .career-cloud-stack {
+        padding: 56px 18px 82px;
+    }
+
+    .career-cloud-stack-header {
+        display: block;
+    }
+
+    .career-cloud-stack-header h2 {
+        font-size: 37px;
+    }
+
+    .career-cloud-stack-status {
+        justify-content: flex-start;
+        margin-top: 18px;
+    }
+
+    .career-cloud-stack-workspace {
+        padding: 70px 14px 18px;
+    }
+
+    .career-cloud-stack-command code {
+        display: none;
+    }
+
+    .career-cloud-stack-links {
+        display: none;
+    }
+
+    .career-cloud-stack-layer {
+        padding: 34px 16px 18px;
+    }
+
+    .career-cloud-stack-current {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .career-cloud-stack-current-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
+    }
+
+    .career-cloud-stack-current > strong {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .career-cloud-stack-layer--cloud {
+        display: block;
+    }
+
+    .career-cloud-stack-service {
+        padding: 0 0 18px;
+        border-right: 0;
+        border-bottom: 1px dashed #9cabb9;
+    }
+
+    .career-cloud-stack-layer--cloud > ol {
+        margin-top: 16px;
+    }
+
+    .career-cloud-stack-layer--services > ol,
+    .career-cloud-stack-layer--foundation > ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-cloud-stack-header,
+    .career-cloud-stack-status i,
+    .career-cloud-stack-workspace,
+    .career-cloud-stack-command code,
+    .career-cloud-stack-link-signal,
+    .career-cloud-stack-layer,
+    .career-cloud-stack-current-icon,
+    .career-cloud-stack-current > strong,
+    .career-cloud-stack-service > svg,
+    .career-cloud-stack-layer--services > ol > li {
+        animation: none !important;
+    }
+
+    .career-cloud-stack-layer,
+    .career-cloud-stack-layer--services > ol > li {
+        transform: none;
+        opacity: 1;
+    }
+
+    .career-cloud-stack-packet {
+        display: none;
+    }
+}

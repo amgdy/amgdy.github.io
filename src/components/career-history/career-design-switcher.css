@@ -1,0 +1,101 @@
+.career-design-preview {
+    margin-top: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.career-design-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px 36px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.career-design-toolbar-label span,
+.career-design-toolbar-label strong {
+    display: block;
+}
+
+.career-design-toolbar-label span {
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.career-design-toolbar-label strong {
+    margin-top: 3px;
+    color: var(--color-ink);
+    font-size: 16px;
+}
+
+.career-design-options {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    padding: 1px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-border);
+}
+
+.career-design-options button {
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 0;
+    background: #f6f7f9;
+    color: var(--color-ink-soft);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.career-design-options button:hover {
+    background: rgba(128, 56, 26, 0.07);
+    color: var(--color-accent);
+}
+
+.career-design-options button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+.career-design-options button.is-active {
+    background: var(--color-ink);
+    color: var(--color-surface);
+}
+
+.career-design-options button:last-child {
+    grid-column: span 2;
+}
+
+.career-design-stage {
+    min-height: 720px;
+}
+
+@media screen and (max-width: 900px) {
+    .career-design-toolbar {
+        display: block;
+        padding: 20px 18px;
+    }
+
+    .career-design-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .career-design-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

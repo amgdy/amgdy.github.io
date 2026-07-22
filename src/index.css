@@ -1,11 +1,23 @@
+:root {
+  --color-ink: #2e4057;
+  --color-ink-soft: #4d6077;
+  --color-accent: #80381a;
+  --color-accent-dark: #62270f;
+  --color-border: #d8dee6;
+  --color-surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  min-width: 320px;
+  font-family: Aptos, 'Segoe UI', Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: white;
+  background-color: var(--color-surface);
 }
 
 code {

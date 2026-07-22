@@ -1,66 +1,270 @@
 .greeting {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 48px;
+    align-items: center;
     margin: 0 auto;
-    padding-top: 60px;
-    padding-bottom: 30px;
-}
-
-@media screen and (max-width: 1280px) {
-    .greeting-heading {
-        font-size: 40px !important;
-        margin-top: 20px;
-    }
-
-    .greeting-subheading {
-        font-size: 30px !important;
-    }
-
-    .greeting-body {
-        padding: 0px 20px 0px 20px;
-    }
-}
-
-@media screen and (min-width: 1280px) {
-    .greeting {
-        max-width: 1200px;
-    }
+    max-width: 1180px;
+    padding: 40px 24px 18px;
 }
 
 .greeting-photo {
-    margin: auto;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: 0;
     display: block;
-    height: 250px;
-    width: 250px;
+    height: 240px;
+    width: 240px;
     border-radius: 50%;
+    border: 6px solid var(--color-surface);
+    box-shadow: 0 14px 34px rgba(46, 64, 87, 0.18);
+    object-fit: cover;
 }
 
-.greeting-heading {
-    text-align: center;
-    font-weight: 300;
-    font-size: 100px;
-    color: #2E4057;
-    margin-top: 50px;
-    margin-bottom: 50px;
+.greeting-name {
+    grid-column: 2;
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.05;
 }
 
-.greeting-subheading {
-    text-align: center;
+.greeting-welcome {
+    grid-column: 2;
+    margin: 8px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 44px;
     font-weight: 300;
-    font-size: 40px;
-    color: #2E4057;
-    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.greeting-wave {
+    display: inline-block;
+    width: 1.12em;
+    height: 1.12em;
+    overflow: visible;
+    object-fit: contain;
+    vertical-align: -0.16em;
+    transform-origin: 70% 75%;
+    animation: greeting-wave 3.2s ease-in-out infinite;
+}
+
+.greeting-title {
+    grid-column: 2;
+    margin: 10px 0 0;
+    max-width: none;
+    color: var(--color-ink);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.greeting-title a,
+.greeting-body a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.greeting-title a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.greeting-title a:hover,
+.greeting-title a:focus-visible,
+.greeting-body a:hover,
+.greeting-body a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .greeting-body {
-    text-align: center;
+    grid-column: 1 / -1;
+    margin: 20px auto 0;
+    max-width: none;
+    color: var(--color-ink-soft);
+    font-size: 19px;
     font-weight: 300;
-    font-size: 20px;
-    color: #2E4057;
+    line-height: 1.6;
 }
 
-.greeting-body a {
-    text-align: center;
-    font-weight: 300;
-    font-size: 20px;
-    color: #80381a;
-    text-decoration: none;
+.greeting-body p {
+    margin: 0;
+}
+
+.greeting-body p + p {
+    margin-top: 24px;
+}
+
+.greeting-expertise {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.greeting-expertise li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 7px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.greeting-expertise svg {
+    color: var(--color-accent);
+    font-size: 18px;
+}
+
+@media screen and (min-width: 901px) and (max-height: 700px) {
+    .greeting {
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 40px;
+        padding: 20px 24px 8px;
+    }
+
+    .greeting-photo {
+        height: 200px;
+        width: 200px;
+    }
+
+    .greeting-name {
+        font-size: 62px;
+    }
+
+    .greeting-welcome {
+        margin-top: 6px;
+        font-size: 36px;
+    }
+
+    .greeting-title {
+        margin-top: 6px;
+        font-size: 25px;
+    }
+
+    .greeting-body {
+        margin-top: 14px;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .greeting-body p + p {
+        margin-top: 16px;
+    }
+
+    .greeting-expertise {
+        gap: 6px;
+        margin: 16px 0;
+    }
+
+    .greeting-expertise li {
+        min-height: 36px;
+        gap: 6px;
+        padding: 5px 6px;
+        font-size: 14px;
+    }
+
+    .greeting-expertise svg {
+        font-size: 16px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .greeting {
+        display: block;
+        padding: 48px 18px 20px;
+    }
+
+    .greeting-photo {
+        margin: auto;
+        height: 200px;
+        width: 200px;
+    }
+
+    .greeting-name {
+        margin: 32px 0 0;
+        font-size: 42px;
+    }
+
+    .greeting-welcome {
+        margin: 10px 0 0;
+        font-size: 34px;
+    }
+
+    .greeting-title {
+        margin: 18px auto 0;
+        font-size: 25px;
+    }
+
+    .greeting-body {
+        margin-top: 30px;
+        max-width: 820px;
+        font-size: 20px;
+        line-height: 1.7;
+    }
+
+    .greeting-expertise {
+        gap: 12px;
+        margin: 28px 0;
+    }
+
+    .greeting-expertise li {
+        min-height: 42px;
+        padding: 8px 14px;
+        font-size: 16px;
+    }
+
+    .greeting-expertise svg {
+        font-size: 19px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .greeting {
+        padding: 40px 18px 18px;
+    }
+
+    .greeting-name {
+        font-size: 36px;
+    }
+
+    .greeting-welcome {
+        font-size: 30px;
+    }
+
+    .greeting-title {
+        font-size: 22px;
+    }
+
+    .greeting-body {
+        font-size: 18px;
+    }
+}
+
+@keyframes greeting-wave {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    8% { transform: rotate(18deg); }
+    16% { transform: rotate(-8deg); }
+    24% { transform: rotate(18deg); }
+    32% { transform: rotate(-4deg); }
+    40% { transform: rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .greeting-wave {
+        animation: none;
+    }
 }

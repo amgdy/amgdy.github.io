@@ -1,0 +1,223 @@
+.career-river {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 72px 24px 104px;
+    color: var(--color-ink);
+    text-align: left;
+}
+
+.career-river-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 390px);
+    align-items: end;
+    gap: 36px;
+}
+
+.career-river-header p {
+    margin: 0;
+}
+
+.career-river-header > div > p {
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.career-river-header h2 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.career-river-header > p {
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.career-river-canvas {
+    margin-top: 34px;
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background:
+        linear-gradient(rgba(46, 64, 87, 0.055) 1px, transparent 1px) 0 0 / 100% 56px,
+        linear-gradient(90deg, rgba(46, 64, 87, 0.04), transparent 45%);
+}
+
+.career-river-canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 430px;
+}
+
+.career-river-bank,
+.career-river-flow,
+.career-river-highlight {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.career-river-bank {
+    stroke: rgba(46, 64, 87, 0.12);
+    stroke-width: 76;
+}
+
+.career-river-flow {
+    stroke: url(#career-river-gradient);
+    stroke-width: 58;
+    opacity: 0.92;
+}
+
+.career-river-highlight {
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 3;
+    stroke-dasharray: 12 18;
+    animation: career-river-current 12s linear infinite;
+}
+
+.career-river-point circle {
+    fill: var(--color-surface);
+    stroke: var(--color-ink);
+    stroke-width: 4;
+}
+
+.career-river-point--company circle {
+    stroke: var(--color-accent);
+    stroke-width: 6;
+    filter: url(#career-river-glow);
+}
+
+.career-river-point text {
+    fill: var(--color-ink);
+    font-family: Aptos, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.career-river-point .career-river-now {
+    fill: var(--color-accent);
+    font-size: 11px;
+}
+
+.career-river-country-label {
+    fill: rgba(46, 64, 87, 0.48);
+    font-family: Aptos, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.career-river-chapters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 22px 0 0;
+    list-style: none;
+}
+
+.career-river-chapters > li {
+    min-width: 0;
+    padding: 18px 14px;
+    border-left: 1px solid var(--color-border);
+}
+
+.career-river-chapters > li:first-child {
+    border-left: 0;
+}
+
+.career-river-chapters img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+}
+
+.career-river-chapters time {
+    display: block;
+    margin-top: 12px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-river-chapters h3 {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.career-river-chapters h3 a {
+    display: inline-flex;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.career-river-chapters h3 svg {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    font-size: 8px;
+}
+
+.career-river-chapters p {
+    margin: 7px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 11px;
+}
+
+@keyframes career-river-current {
+    to { stroke-dashoffset: -300; }
+}
+
+@media screen and (max-width: 768px) {
+    .career-river {
+        padding: 56px 18px 82px;
+    }
+
+    .career-river-header {
+        display: block;
+    }
+
+    .career-river-header h2 {
+        font-size: 38px;
+    }
+
+    .career-river-header > p {
+        margin-top: 16px;
+    }
+
+    .career-river-canvas {
+        margin-top: 26px;
+        overflow-x: auto;
+    }
+
+    .career-river-canvas svg {
+        width: 760px;
+        min-height: 0;
+    }
+
+    .career-river-chapters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .career-river-chapters > li:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .career-river-chapters > li:nth-child(n + 3) {
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-river-highlight {
+        animation: none;
+    }
+}

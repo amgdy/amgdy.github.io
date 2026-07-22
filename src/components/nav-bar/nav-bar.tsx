@@ -1,28 +1,31 @@
 import React, { Component } from 'react';
-import './nav-bar.css'
-import { FaLinkedin, FaGithub, FaHome, FaTwitter } from "react-icons/fa";
+import './nav-bar.css';
+import { FaGithub, FaHome, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 export class NavBar extends Component {
     render() {
         return (
-            <div className="navbar">
-                <div className="navbar-link">
-                    <FaHome />
-                    <a href="/"> Home</a>
-                </div>
-                <div className="navbar-link">
-                    <FaLinkedin />
-                    <a href="https://www.linkedin.com/in/ahmedmagdy"> LinkedIn</a>
-                </div>
-                <div className="navbar-link">
-                    <FaGithub />
-                    <a href="https://github.com/amgdy"> GitHub</a>
-                </div>
-                <div className="navbar-link">
-                    <FaTwitter />
-                    <a href="https://x.com/amgdy"> Twitter</a>
-                </div>
-            </div>
+            <nav className="navbar" aria-label="Primary navigation">
+                <ul className="navbar-list">
+                    <li><a href="/"><FaHome aria-hidden="true" /><span>Home</span></a></li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/ahmedmagdy" target="_blank" rel="noreferrer">
+                            <FaLinkedin aria-hidden="true" /><span>LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/amgdy" target="_blank" rel="noreferrer">
+                            <FaGithub aria-hidden="true" /><span>GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/amgdy" target="_blank" rel="noreferrer">
+                            <FaXTwitter aria-hidden="true" /><span>X</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
         );
     }
 }
