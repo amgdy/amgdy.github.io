@@ -1,10 +1,13 @@
 import { Component } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { getCareerYears } from '../../utils/career-duration';
 import './career-blueprint.css';
 
 export class CareerBlueprint extends Component {
     render() {
+        const careerYears = getCareerYears();
+
         return (
             <section className="career-blueprint" aria-labelledby="career-blueprint-heading">
                 <header className="career-blueprint-header">
@@ -15,7 +18,7 @@ export class CareerBlueprint extends Component {
                     <dl>
                         <div><dt>Tenures</dt><dd>06</dd></div>
                         <div><dt>Roles</dt><dd>12</dd></div>
-                        <div><dt>Span</dt><dd>22+</dd></div>
+                        <div><dt>Span</dt><dd>{careerYears}+</dd></div>
                     </dl>
                 </header>
                 <div className="career-blueprint-board">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
+import { getCareerYears } from './utils/career-duration';
 
 test('renders Ahmed Magdy current professional profile', () => {
   render(<App />);
@@ -13,7 +14,9 @@ test('renders Ahmed Magdy current professional profile', () => {
   expect(screen.getByText(/Senior Cloud & AI Apps Solution Engineer at/)).toHaveTextContent(
     'Senior Cloud & AI Apps Solution Engineer at Microsoft'
   );
-  expect(screen.getByText(/With over 22 years/)).toBeInTheDocument();
+  expect(screen.getByText('Egypt', { selector: '.greeting-location > span' }).parentElement)
+    .toHaveTextContent('Egypt · Saudi Arabia');
+  expect(screen.getByText(new RegExp(`With over ${getCareerYears()} years`))).toBeInTheDocument();
   expect(screen.getByText(/At Microsoft, I work with technical leaders/)).toHaveTextContent(
     'Microsoft Foundry and AI models'
   );
@@ -21,9 +24,80 @@ test('renders Ahmed Magdy current professional profile', () => {
   expect(screen.getByRole('list', { name: 'Areas of expertise' })).toHaveTextContent(
     'GitHub Copilot Microsoft Foundry AI Models'
   );
-  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+  expect(screen.getAllByRole('link', { name: 'LinkedIn' })).toHaveLength(2);
+});
+
+test('provides direct and accessible profile navigation', () => {
+  render(<App />);
+
+  const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
+  expect(within(navigation).getByRole('link', { name: 'Profile' })).toHaveAttribute('aria-current', 'location');
+  expect(within(navigation).getByRole('link', { name: 'Work' })).toHaveAttribute('href', '#work');
+  expect(within(navigation).getByRole('link', { name: 'Career' })).toHaveAttribute('href', '#career');
+  expect(screen.getByRole('link', { name: 'Ahmed Magdy profile' })).toHaveAttribute('href', '#profile');
+  expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main-content');
+
+  const socialNavigation = screen.getByRole('navigation', { name: 'Social links' });
+  expect(within(socialNavigation).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/amgdy'
+  );
+});
+
+test('marks the visible page section as current in the primary navigation', () => {
+  render(<App />);
+
+  const work = document.getElementById('work');
+  const career = document.getElementById('career');
+
+  expect(work).not.toBeNull();
+  expect(career).not.toBeNull();
+
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: 500 });
+  jest.spyOn(work as HTMLElement, 'getBoundingClientRect').mockReturnValue({ top: 80 } as DOMRect);
+  jest.spyOn(career as HTMLElement, 'getBoundingClientRect').mockReturnValue({ top: 900 } as DOMRect);
+  fireEvent.scroll(window);
+
+  expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'location');
+  expect(screen.getByRole('link', { name: 'Profile' })).not.toHaveAttribute('aria-current');
+
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+});
+
+test('shows current focus, verified public work, and a contact action', () => {
+  render(<App />);
+
+  const presence = screen.getByRole('region', { name: 'Writing, Talks & Open Source' });
+  expect(within(presence).getByRole('heading', { name: 'Current Focus' })).toBeInTheDocument();
+  expect(within(presence).getByRole('list', { name: 'Current areas of focus' })).toHaveTextContent(
+    'Production AI applications Agentic systems Model serving Cloud-native modernization'
+  );
+  expect(within(presence).getByRole('link', { name: 'View GitHub Copilot Insights Dashboard on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/amgdy/github-copilot-insights-dashboard'
+  );
+  expect(within(presence).getByRole('link', { name: /Connect on LinkedIn/i })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/ahmedmagdy'
+  );
+});
+
+test('rounds career duration up from January 2004', () => {
+  expect(getCareerYears(new Date(2004, 0, 1))).toBe(1);
+  expect(getCareerYears(new Date(2026, 11, 31))).toBe(23);
+  expect(getCareerYears(new Date(2027, 0, 1))).toBe(24);
+});
+
+test('renders the social footer with location and current copyright year', () => {
+  render(<App />);
+
+  const footer = screen.getByRole('contentinfo');
+  expect(within(footer).getByText('Saudi Arabia')).toBeInTheDocument();
+  expect(within(footer).getByRole('navigation', { name: 'Footer social links' })).toBeInTheDocument();
+  expect(within(footer).getByText(String(new Date().getFullYear()))).toBeInTheDocument();
+  expect(within(footer).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/amgdy'
   );
 });
 

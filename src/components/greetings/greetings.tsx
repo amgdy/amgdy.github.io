@@ -1,17 +1,22 @@
 import { Component } from 'react';
 import './greetings.css';
-import { FaBrain, FaCloud, FaCode, FaMicrosoft } from 'react-icons/fa';
+import { FaBrain, FaCloud, FaCode, FaMapMarkerAlt, FaMicrosoft } from 'react-icons/fa';
 import { TbBoxModel, TbBuildingFactory2 } from 'react-icons/tb';
 import { VscAzure, VscCopilot } from 'react-icons/vsc';
+import { getCareerYears } from '../../utils/career-duration';
 
 export class Greeting extends Component {
     render() {
+        const careerYears = getCareerYears();
+
         return (
-            <section className="greeting" aria-labelledby="greeting-heading">
+            <section id="profile" className="greeting" aria-labelledby="greeting-heading">
                 <img
                     className="greeting-photo"
                     alt="Ahmed Magdy"
-                    src="https://github.com/amgdy.png?size=800"
+                    src="/portrait-240.webp"
+                    srcSet="/portrait-240.webp 240w, /portrait-460.webp 460w"
+                    sizes="(max-width: 480px) 144px, (max-width: 900px) 168px, (max-height: 700px) 200px, 240px"
                     height="240"
                     width="240"
                     loading="eager"
@@ -28,11 +33,19 @@ export class Greeting extends Component {
                         <FaMicrosoft aria-hidden="true" /> Microsoft
                     </a>
                 </p>
+                <p className="greeting-location">
+                    <span><span className="greeting-location-flag" aria-hidden="true">🇪🇬</span> Egypt</span>{' '}
+                    <span className="greeting-location-separator" aria-hidden="true">·</span>{' '}
+                    <span>
+                        <FaMapMarkerAlt aria-hidden="true" /> Saudi Arabia
+                        <span className="greeting-location-flag" aria-hidden="true">🇸🇦</span>
+                    </span>
+                </p>
                 <div className="greeting-body">
                     <p>
-                        With over 22 years in software engineering, solution architecture, technical
-                        presales, and AI, I help organizations turn ambitious ideas into secure,
-                        scalable applications.
+                        With over {careerYears} years in software engineering, solution architecture,
+                        technical presales, and AI, I help organizations turn ambitious ideas into
+                        secure, scalable applications.
                     </p>
                     <ul className="greeting-expertise" aria-label="Areas of expertise">
                         <li><VscAzure aria-hidden="true" /> Microsoft Azure</li>

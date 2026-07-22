@@ -2,6 +2,7 @@ import { Component } from 'react';
 import { FaBrain, FaCloud, FaCode, FaExternalLinkAlt } from 'react-icons/fa';
 import { VscAzure, VscCopilot } from 'react-icons/vsc';
 import { careerEntries } from './career-data';
+import { getCareerYears } from '../../utils/career-duration';
 import './career-cloud-ai-stack.css';
 
 const microsoft = careerEntries[0];
@@ -10,6 +11,8 @@ const foundationTenures = careerEntries.slice(4);
 
 export class CareerCloudAiStack extends Component {
     render() {
+        const careerYears = getCareerYears();
+
         return (
             <section id="career" className="career-cloud-stack" aria-labelledby="career-cloud-stack-heading">
                 <header className="career-cloud-stack-header">
@@ -18,7 +21,7 @@ export class CareerCloudAiStack extends Component {
                         <h2 id="career-cloud-stack-heading">Cloud AI Career Stack</h2>
                     </div>
                     <div className="career-cloud-stack-status" aria-label="Architecture status">
-                        <span><i aria-hidden="true" /> 22+ years online</span>
+                        <span><i aria-hidden="true" /> {careerYears}+ years online</span>
                         <span>12 role deployments</span>
                     </div>
                 </header>

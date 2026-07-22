@@ -1,53 +1,173 @@
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgba(46, 64, 87, 0.14);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 6px 20px rgba(46, 64, 87, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
 .navbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
     margin: 0 auto;
     max-width: 1200px;
-    padding: 20px 24px;
+    padding: 8px 24px;
 }
 
-.navbar-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.navbar-list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    color: var(--color-accent);
-    font-size: 18px;
-    font-weight: 500;
+.navbar a {
+    color: var(--color-ink);
+    font-weight: 600;
     text-decoration: none;
 }
 
-.navbar-list a:hover,
-.navbar-list a:focus-visible {
-    color: var(--color-accent-dark);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-height: 44px;
 }
 
-.navbar-list svg {
-    flex: 0 0 auto;
+.navbar-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    background: var(--color-ink);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.navbar-brand-name {
+    font-size: 16px;
+}
+
+.navbar-sections {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.navbar-sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-bottom: 2px solid transparent;
+    font-size: 15px;
+}
+
+.navbar-social {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+    gap: 4px;
+}
+
+.navbar-social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--color-accent);
+}
+
+.navbar-social svg {
     font-size: 19px;
 }
 
-@media screen and (max-width: 480px) {
+.navbar-brand:hover,
+.navbar-brand:focus-visible,
+.navbar-sections a:hover,
+.navbar-sections a:focus-visible {
+    color: var(--color-accent);
+}
+
+.navbar-sections a:hover,
+.navbar-sections a:focus-visible {
+    border-bottom-color: var(--color-accent);
+}
+
+.navbar-sections a[aria-current="location"] {
+    border-bottom-color: var(--color-accent);
+    background: rgba(128, 56, 26, 0.08);
+    color: var(--color-accent-dark);
+}
+
+.navbar-social a:hover,
+.navbar-social a:focus-visible {
+    background: rgba(128, 56, 26, 0.1);
+    color: var(--color-accent-dark);
+}
+
+.navbar a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 640px) {
     .navbar {
-        padding: 14px 18px;
+        grid-template-columns: auto 1fr auto;
+        gap: 2px 8px;
+        min-height: 92px;
+        padding: 6px 10px;
     }
 
-    .navbar-list {
-        gap: 8px 20px;
+    .navbar-brand {
+        gap: 0;
     }
 
-    .navbar-list a {
-        font-size: 16px;
+    .navbar-brand-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar-brand-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .navbar-sections {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        gap: 0;
+    }
+
+    .navbar-sections a {
+        justify-content: center;
+        min-height: 38px;
+        flex: 1 1 0;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .navbar-social {
+        grid-column: 3;
+        grid-row: 1;
+        gap: 0;
+    }
+
+    .navbar-social a {
+        width: 36px;
+        height: 42px;
+    }
+
+    .navbar-social svg {
+        font-size: 17px;
     }
 }

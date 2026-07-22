@@ -82,6 +82,35 @@
     text-underline-offset: 4px;
 }
 
+.greeting-location {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+    color: var(--color-ink-soft);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.greeting-location span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.greeting-location svg,
+.greeting-location-separator {
+    color: var(--color-accent);
+}
+
+.greeting-location .greeting-location-flag {
+    font-size: 17px;
+    line-height: 1;
+}
+
 .greeting-body {
     grid-column: 1 / -1;
     margin: 20px auto 0;
@@ -155,6 +184,10 @@
         font-size: 25px;
     }
 
+    .greeting-location {
+        margin-top: 6px;
+    }
+
     .greeting-body {
         margin-top: 14px;
         font-size: 17px;
@@ -185,72 +218,117 @@
 @media screen and (max-width: 900px) {
     .greeting {
         display: block;
-        padding: 48px 18px 20px;
+        padding: 32px 18px 18px;
     }
 
     .greeting-photo {
         margin: auto;
-        height: 200px;
-        width: 200px;
+        height: 168px;
+        width: 168px;
     }
 
     .greeting-name {
-        margin: 32px 0 0;
-        font-size: 42px;
+        margin: 22px 0 0;
+        font-size: 40px;
     }
 
     .greeting-welcome {
-        margin: 10px 0 0;
-        font-size: 34px;
+        margin: 6px 0 0;
+        font-size: 31px;
     }
 
     .greeting-title {
-        margin: 18px auto 0;
-        font-size: 25px;
+        margin: 14px auto 0;
+        font-size: 23px;
+    }
+
+    .greeting-location {
+        justify-content: center;
+        margin-top: 10px;
     }
 
     .greeting-body {
-        margin-top: 30px;
+        margin-top: 22px;
         max-width: 820px;
-        font-size: 20px;
-        line-height: 1.7;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .greeting-body p + p {
+        margin-top: 18px;
     }
 
     .greeting-expertise {
-        gap: 12px;
-        margin: 28px 0;
+        gap: 8px;
+        margin: 20px 0;
     }
 
     .greeting-expertise li {
-        min-height: 42px;
-        padding: 8px 14px;
-        font-size: 16px;
+        min-height: 40px;
+        padding: 7px 10px;
+        font-size: 15px;
     }
 
     .greeting-expertise svg {
-        font-size: 19px;
+        flex: 0 0 auto;
+        font-size: 18px;
     }
 }
 
 @media screen and (max-width: 480px) {
     .greeting {
-        padding: 40px 18px 18px;
+        padding: 24px 16px 14px;
+    }
+
+    .greeting-photo {
+        height: 144px;
+        width: 144px;
     }
 
     .greeting-name {
-        font-size: 36px;
+        margin-top: 18px;
+        font-size: 34px;
     }
 
     .greeting-welcome {
-        font-size: 30px;
+        margin-top: 4px;
+        font-size: 27px;
     }
 
     .greeting-title {
-        font-size: 22px;
+        margin-top: 10px;
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    .greeting-location {
+        margin-top: 8px;
+        font-size: 14px;
     }
 
     .greeting-body {
-        font-size: 18px;
+        margin-top: 18px;
+        font-size: 17px;
+        line-height: 1.55;
+    }
+
+    .greeting-body p + p {
+        margin-top: 14px;
+    }
+
+    .greeting-expertise {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 16px 0;
+    }
+
+    .greeting-expertise li {
+        min-width: 0;
+        min-height: 38px;
+        gap: 6px;
+        padding: 6px 8px;
+        font-size: 14px;
+        line-height: 1.25;
     }
 }
 

@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import './App.css';
-import { NavBar } from './components/nav-bar/nav-bar';
+import { NavBar, NavSection } from './components/nav-bar/nav-bar';
 import { Greeting } from './components/greetings/greetings';
+import { ProfessionalPresence } from './components/professional-presence/professional-presence';
 import { CareerCloudAiStack } from './components/career-history/career-history';
+import { Footer } from './components/footer/footer';
 
 function App() {
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
+  const [activeSection, setActiveSection] = useState<NavSection>('profile');
 
   useEffect(() => {
     document.title = 'Ahmed Magdy | Senior Cloud & AI Apps Solution Engineer';
@@ -14,26 +17,41 @@ function App() {
 
   useEffect(() => {
     const career = document.getElementById('career');
+    const sections = (['profile', 'work', 'career'] as NavSection[])
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
 
-    if (!career) {
+    if (!career || sections.length === 0) {
       return;
     }
 
-    const updateScrollDirection = () => {
+    const updateScrollState = () => {
       const careerTop = window.scrollY + career.getBoundingClientRect().top;
 
       if (careerTop > 0) {
         setScrollDirection(window.scrollY < careerTop - 120 ? 'down' : 'up');
       }
+
+      if (window.scrollY <= 1) {
+        setActiveSection('profile');
+        return;
+      }
+
+      const headerOffset = 120;
+      const visibleSection = sections.reduce((active, section) => (
+        section.getBoundingClientRect().top <= headerOffset ? section : active
+      ), sections[0]);
+
+      setActiveSection(visibleSection.id as NavSection);
     };
 
-    updateScrollDirection();
-    window.addEventListener('scroll', updateScrollDirection, { passive: true });
-    window.addEventListener('resize', updateScrollDirection);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
 
     return () => {
-      window.removeEventListener('scroll', updateScrollDirection);
-      window.removeEventListener('resize', updateScrollDirection);
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
     };
   }, []);
 
@@ -66,11 +84,14 @@ function App() {
 
   return (
     <div className="App">
-      <NavBar />
-      <main>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <NavBar activeSection={activeSection} />
+      <main id="main-content" tabIndex={-1}>
         <Greeting />
+        <ProfessionalPresence />
         <CareerCloudAiStack />
       </main>
+      <Footer />
       <button
         className={`scroll-cue scroll-cue--${scrollDirection}`}
         type="button"
