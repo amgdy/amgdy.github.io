@@ -35,7 +35,7 @@ export class CareerEditorialChapters extends Component {
                                         </a>
                                     </h3>
                                     <p>
-                                        <span aria-hidden="true">{entry.flag}</span> {entry.country}
+                                        <img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}
                                     </p>
                                 </div>
                             </div>

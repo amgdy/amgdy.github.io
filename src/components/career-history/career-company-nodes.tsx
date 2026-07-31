@@ -52,7 +52,7 @@ export class CareerCompanyNodes extends Component<{}, CareerCompanyNodesState> {
                                         <span>
                                             <time dateTime={entry.roles[0].startYear}>{entry.roles[0].startYear}</time>
                                             <i aria-hidden="true" />
-                                            <span><span aria-hidden="true">{entry.flag}</span> {entry.country}</span>
+                                            <span><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</span>
                                         </span>
                                     </span>
                                     <span className="career-node-count">

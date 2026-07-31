@@ -59,7 +59,7 @@ export class CareerSkillRiver extends Component {
                             <img src={entry.logo} alt="" height="42" width="42" />
                             <div>
                                 <strong>{entry.company}</strong>
-                                <span><span aria-hidden="true">{entry.flag}</span> {entry.roles.length} {entry.roles.length === 1 ? 'role' : 'roles'}</span>
+                                <span><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.roles.length} {entry.roles.length === 1 ? 'role' : 'roles'}</span>
                             </div>
                         </li>
                     ))}

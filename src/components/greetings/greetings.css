@@ -107,8 +107,8 @@
 }
 
 .greeting-location .greeting-location-flag {
-    font-size: 17px;
-    line-height: 1;
+    width: 20px;
+    vertical-align: middle;
 }
 
 .greeting-body {
