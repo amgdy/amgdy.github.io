@@ -79,8 +79,8 @@ export class CareerMetro extends Component<{}, CareerMetroState> {
                 <p className="career-history-range">2004 TO PRESENT</p>
                 <h2 id="career-metro-heading">Career History</h2>
                 <div className="career-metro-legend" aria-label="Career locations">
-                    <span><i className="career-line-swatch career-line-swatch--saudi" /> <span aria-hidden="true">🇸🇦</span> Saudi Arabia</span>
-                    <span><i className="career-line-swatch career-line-swatch--egypt" /> <span aria-hidden="true">🇪🇬</span> Egypt</span>
+                    <span><i className="career-line-swatch career-line-swatch--saudi" /> <img className="country-flag" src="/flags/saudi-arabia.svg" alt="" aria-hidden="true" /> Saudi Arabia</span>
+                    <span><i className="career-line-swatch career-line-swatch--egypt" /> <img className="country-flag" src="/flags/egypt.svg" alt="" aria-hidden="true" /> Egypt</span>
                 </div>
                 <div
                     className="career-metro-map"
@@ -135,7 +135,7 @@ export class CareerMetro extends Component<{}, CareerMetroState> {
                                     <div className="career-stop-meta">
                                         <time dateTime={stop.startYear}>{stop.startYear}</time>
                                         <span className="career-country" title={stop.country}>
-                                            <span aria-hidden="true">{stop.flag}</span>
+                                            <img className="country-flag" src={stop.flag} alt="" aria-hidden="true" />
                                             <span className="career-metro-context">{stop.country}</span>
                                         </span>
                                         {stop.isCurrent && <span className="career-current">Now</span>}

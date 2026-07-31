@@ -56,7 +56,7 @@ export class CareerLadder extends Component {
                                         <FaExternalLinkAlt aria-hidden="true" />
                                     </a>
                                     <span title={role.country}>
-                                        <span aria-hidden="true">{role.flag}</span> {role.country}
+                                        <img className="country-flag" src={role.flag} alt="" aria-hidden="true" /> {role.country}
                                     </span>
                                 </div>
                                 <p>{role.title}</p>

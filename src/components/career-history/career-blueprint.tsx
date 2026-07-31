@@ -39,7 +39,7 @@ export class CareerBlueprint extends Component {
                                                 {entry.company}<FaExternalLinkAlt aria-hidden="true" />
                                             </a>
                                         </h3>
-                                        <p><span aria-hidden="true">{entry.flag}</span> {entry.country}</p>
+                                        <p><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</p>
                                     </div>
                                 </header>
                                 <ol aria-label={`Role history at ${entry.company}`}>

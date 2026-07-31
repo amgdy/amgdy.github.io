@@ -79,7 +79,7 @@ export class CareerCloudAiStack extends Component {
                                         {microsoft.company}<FaExternalLinkAlt aria-hidden="true" />
                                     </a>
                                 </h3>
-                                <p><span aria-hidden="true">{microsoft.flag}</span> {microsoft.country}</p>
+                                <p><img className="country-flag" src={microsoft.flag} alt="" aria-hidden="true" /> {microsoft.country}</p>
                             </div>
                         </div>
                         <ol aria-label={`Role history at ${microsoft.company}`}>
@@ -104,7 +104,7 @@ export class CareerCloudAiStack extends Component {
                                                 {entry.company}<FaExternalLinkAlt aria-hidden="true" />
                                             </a>
                                         </h3>
-                                        <p><span aria-hidden="true">{entry.flag}</span> {entry.country}</p>
+                                        <p><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</p>
                                         <ul aria-label={`Roles at ${entry.company}`}>
                                             {entry.roles.map((role) => (
                                                 <li key={`${role.title}-${role.startYear}`}>{role.title}</li>

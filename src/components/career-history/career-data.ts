@@ -28,7 +28,7 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/microsoft.jpg`,
         website: 'https://www.microsoft.com/',
         country: 'Saudi Arabia',
-        flag: '🇸🇦',
+        flag: `${process.env.PUBLIC_URL}/flags/saudi-arabia.svg`,
     },
     {
         company: 'SURE International Technology',
@@ -37,7 +37,7 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/sure.jpg`,
         website: 'https://sure.com.sa/en/',
         country: 'Saudi Arabia',
-        flag: '🇸🇦',
+        flag: `${process.env.PUBLIC_URL}/flags/saudi-arabia.svg`,
     },
     {
         company: 'ITWORX',
@@ -46,7 +46,7 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/itworx.jpg`,
         website: 'https://www.itworx.com/',
         country: 'Egypt',
-        flag: '🇪🇬',
+        flag: `${process.env.PUBLIC_URL}/flags/egypt.svg`,
     },
     {
         company: 'SURE International Technology',
@@ -58,7 +58,7 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/sure.jpg`,
         website: 'https://sure.com.sa/en/',
         country: 'Egypt',
-        flag: '🇪🇬',
+        flag: `${process.env.PUBLIC_URL}/flags/egypt.svg`,
     },
     {
         company: 'Salis IT Services',
@@ -67,7 +67,7 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/salis.jpg`,
         website: 'https://www.salis-it.com/',
         country: 'Egypt',
-        flag: '🇪🇬',
+        flag: `${process.env.PUBLIC_URL}/flags/egypt.svg`,
     },
     {
         company: 'SEKEM',
@@ -76,6 +76,6 @@ export const careerEntries: CareerEntry[] = [
         logo: `${process.env.PUBLIC_URL}/career-logos/sekem.png`,
         website: 'https://sekem.com/',
         country: 'Egypt',
-        flag: '🇪🇬',
+        flag: `${process.env.PUBLIC_URL}/flags/egypt.svg`,
     },
 ];

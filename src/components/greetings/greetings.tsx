@@ -34,11 +34,11 @@ export class Greeting extends Component {
                     </a>
                 </p>
                 <p className="greeting-location">
-                    <span><span className="greeting-location-flag" aria-hidden="true">🇪🇬</span> Egypt</span>{' '}
+                    <span><img className="greeting-location-flag country-flag" src="/flags/egypt.svg" alt="" aria-hidden="true" /> Egypt</span>{' '}
                     <span className="greeting-location-separator" aria-hidden="true">·</span>{' '}
                     <span>
                         <FaMapMarkerAlt aria-hidden="true" /> Saudi Arabia
-                        <span className="greeting-location-flag" aria-hidden="true">🇸🇦</span>
+                        <img className="greeting-location-flag country-flag" src="/flags/saudi-arabia.svg" alt="" aria-hidden="true" />
                     </span>
                 </p>
                 <div className="greeting-body">

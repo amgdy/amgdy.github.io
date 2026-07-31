@@ -28,6 +28,13 @@ code {
     monospace;
 }
 
+.country-flag {
+  display: inline-block;
+  width: 1.25em;
+  height: auto;
+  vertical-align: -0.1em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
