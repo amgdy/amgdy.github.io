@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { FaChevronDown, FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-company-nodes.css';
 
 interface CareerCompanyNodesState {
@@ -52,7 +53,7 @@ export class CareerCompanyNodes extends Component<{}, CareerCompanyNodesState> {
                                         <span>
                                             <time dateTime={entry.roles[0].startYear}>{entry.roles[0].startYear}</time>
                                             <i aria-hidden="true" />
-                                            <span><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</span>
+                                            <span><CountryFlag country={entry.country} /> {entry.country}</span>
                                         </span>
                                     </span>
                                     <span className="career-node-count">

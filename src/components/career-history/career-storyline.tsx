@@ -1,6 +1,7 @@
 import { Component, createRef, CSSProperties } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-storyline.css';
 
 const storylineEntries = careerEntries.flatMap((entry, companyIndex) =>
@@ -8,7 +9,6 @@ const storylineEntries = careerEntries.flatMap((entry, companyIndex) =>
         ...role,
         company: entry.company,
         country: entry.country,
-        flag: entry.flag,
         logo: entry.logo,
         website: entry.website,
         tenureId: entry.tenureId,
@@ -65,8 +65,8 @@ export class CareerStoryline extends Component<{}, CareerStorylineState> {
                     <p>2004 TO PRESENT</p>
                     <h2 id="career-storyline-heading">Career Storyline</h2>
                     <div aria-label="Career locations">
-                        <span><img className="country-flag" src="/flags/saudi-arabia.svg" alt="" aria-hidden="true" /> Saudi Arabia</span>
-                        <span><img className="country-flag" src="/flags/egypt.svg" alt="" aria-hidden="true" /> Egypt</span>
+                        <span><CountryFlag country="Saudi Arabia" /> Saudi Arabia</span>
+                        <span><CountryFlag country="Egypt" /> Egypt</span>
                     </div>
                 </header>
                 <ol className="career-storyline-list" aria-label="Career roles, newest first">
@@ -85,7 +85,7 @@ export class CareerStoryline extends Component<{}, CareerStorylineState> {
                             <div className="career-storyline-copy">
                                 {entry.isCountryShift && (
                                     <p className="career-storyline-shift">
-                                        <img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> Continuing in {entry.country}
+                                        <CountryFlag country={entry.country} /> Continuing in {entry.country}
                                     </p>
                                 )}
                                 {entry.isChapterStart && (
@@ -98,7 +98,7 @@ export class CareerStoryline extends Component<{}, CareerStorylineState> {
                                             </a>
                                         </h3>
                                         <span className="career-storyline-place" aria-label={entry.country} title={entry.country}>
-                                            <img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}
+                                            <CountryFlag country={entry.country} /> {entry.country}
                                         </span>
                                         <span className="career-storyline-chapter-number" aria-hidden="true">
                                             {String(entry.chapterNumber).padStart(2, '0')}
@@ -109,7 +109,7 @@ export class CareerStoryline extends Component<{}, CareerStorylineState> {
                                     <>
                                         <span className="career-storyline-context">Company: {entry.company}.</span>
                                         <span className="career-storyline-place" aria-label={entry.country} title={entry.country}>
-                                            <img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}
+                                            <CountryFlag country={entry.country} /> {entry.country}
                                         </span>
                                     </>
                                 )}

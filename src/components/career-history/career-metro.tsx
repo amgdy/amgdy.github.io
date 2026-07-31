@@ -1,6 +1,7 @@
 import { Component, createRef, CSSProperties } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-history.css';
 
 const metroStops = careerEntries.flatMap((entry, companyIndex) =>
@@ -8,7 +9,6 @@ const metroStops = careerEntries.flatMap((entry, companyIndex) =>
         ...role,
         company: entry.company,
         country: entry.country,
-        flag: entry.flag,
         logo: entry.logo,
         website: entry.website,
         tenureId: entry.tenureId,
@@ -79,8 +79,8 @@ export class CareerMetro extends Component<{}, CareerMetroState> {
                 <p className="career-history-range">2004 TO PRESENT</p>
                 <h2 id="career-metro-heading">Career History</h2>
                 <div className="career-metro-legend" aria-label="Career locations">
-                    <span><i className="career-line-swatch career-line-swatch--saudi" /> <img className="country-flag" src="/flags/saudi-arabia.svg" alt="" aria-hidden="true" /> Saudi Arabia</span>
-                    <span><i className="career-line-swatch career-line-swatch--egypt" /> <img className="country-flag" src="/flags/egypt.svg" alt="" aria-hidden="true" /> Egypt</span>
+                    <span><i className="career-line-swatch career-line-swatch--saudi" /> <CountryFlag country="Saudi Arabia" /> Saudi Arabia</span>
+                    <span><i className="career-line-swatch career-line-swatch--egypt" /> <CountryFlag country="Egypt" /> Egypt</span>
                 </div>
                 <div
                     className="career-metro-map"
@@ -135,7 +135,7 @@ export class CareerMetro extends Component<{}, CareerMetroState> {
                                     <div className="career-stop-meta">
                                         <time dateTime={stop.startYear}>{stop.startYear}</time>
                                         <span className="career-country" title={stop.country}>
-                                            <img className="country-flag" src={stop.flag} alt="" aria-hidden="true" />
+                                            <CountryFlag country={stop.country} />
                                             <span className="career-metro-context">{stop.country}</span>
                                         </span>
                                         {stop.isCurrent && <span className="career-current">Now</span>}

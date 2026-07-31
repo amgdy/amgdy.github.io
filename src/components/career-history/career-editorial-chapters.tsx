@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-editorial-chapters.css';
 
 export class CareerEditorialChapters extends Component {
@@ -35,7 +36,7 @@ export class CareerEditorialChapters extends Component {
                                         </a>
                                     </h3>
                                     <p>
-                                        <img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}
+                                        <CountryFlag country={entry.country} /> {entry.country}
                                     </p>
                                 </div>
                             </div>

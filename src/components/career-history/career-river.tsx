@@ -1,6 +1,7 @@
 import { Component, CSSProperties } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import { chronologicalCareerRoles } from './career-visual-data';
 import './career-river.css';
 
@@ -65,7 +66,7 @@ export class CareerRiver extends Component {
                                         {entry.company}<FaExternalLinkAlt aria-hidden="true" />
                                     </a>
                                 </h3>
-                                <p><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</p>
+                                <p><CountryFlag country={entry.country} /> {entry.country}</p>
                             </div>
                         </li>
                     ))}

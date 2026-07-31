@@ -5,7 +5,6 @@ export const careerRoles = careerEntries.flatMap((entry, companyIndex) =>
         ...role,
         company: entry.company,
         country: entry.country,
-        flag: entry.flag,
         logo: entry.logo,
         website: entry.website,
         tenureId: entry.tenureId,

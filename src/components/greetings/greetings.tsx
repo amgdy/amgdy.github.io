@@ -4,6 +4,7 @@ import { FaBrain, FaCloud, FaCode, FaMapMarkerAlt, FaMicrosoft } from 'react-ico
 import { TbBoxModel, TbBuildingFactory2 } from 'react-icons/tb';
 import { VscAzure, VscCopilot } from 'react-icons/vsc';
 import { getCareerYears } from '../../utils/career-duration';
+import { CountryFlag } from '../country-flag/country-flag';
 
 export class Greeting extends Component {
     render() {
@@ -34,11 +35,11 @@ export class Greeting extends Component {
                     </a>
                 </p>
                 <p className="greeting-location">
-                    <span><img className="greeting-location-flag country-flag" src="/flags/egypt.svg" alt="" aria-hidden="true" /> Egypt</span>{' '}
+                    <span><CountryFlag country="Egypt" className="greeting-location-flag" /> Egypt</span>{' '}
                     <span className="greeting-location-separator" aria-hidden="true">·</span>{' '}
                     <span>
                         <FaMapMarkerAlt aria-hidden="true" /> Saudi Arabia
-                        <img className="greeting-location-flag country-flag" src="/flags/saudi-arabia.svg" alt="" aria-hidden="true" />
+                        <CountryFlag country="Saudi Arabia" className="greeting-location-flag" />
                     </span>
                 </p>
                 <div className="greeting-body">

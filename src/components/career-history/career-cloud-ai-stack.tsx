@@ -2,6 +2,7 @@ import { Component } from 'react';
 import { FaBrain, FaCloud, FaCode, FaExternalLinkAlt } from 'react-icons/fa';
 import { VscAzure, VscCopilot } from 'react-icons/vsc';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import { getCareerYears } from '../../utils/career-duration';
 import './career-cloud-ai-stack.css';
 
@@ -79,7 +80,7 @@ export class CareerCloudAiStack extends Component {
                                         {microsoft.company}<FaExternalLinkAlt aria-hidden="true" />
                                     </a>
                                 </h3>
-                                <p><img className="country-flag" src={microsoft.flag} alt="" aria-hidden="true" /> {microsoft.country}</p>
+                                <p><CountryFlag country={microsoft.country} /> {microsoft.country}</p>
                             </div>
                         </div>
                         <ol aria-label={`Role history at ${microsoft.company}`}>
@@ -104,7 +105,7 @@ export class CareerCloudAiStack extends Component {
                                                 {entry.company}<FaExternalLinkAlt aria-hidden="true" />
                                             </a>
                                         </h3>
-                                        <p><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.country}</p>
+                                        <p><CountryFlag country={entry.country} /> {entry.country}</p>
                                         <ul aria-label={`Roles at ${entry.company}`}>
                                             {entry.roles.map((role) => (
                                                 <li key={`${role.title}-${role.startYear}`}>{role.title}</li>

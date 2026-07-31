@@ -101,14 +101,14 @@
     gap: 6px;
 }
 
-.greeting-location svg,
+.greeting-location svg:not(.country-flag),
 .greeting-location-separator {
     color: var(--color-accent);
 }
 
 .greeting-location .greeting-location-flag {
-    width: 20px;
-    vertical-align: middle;
+    width: 24px;
+    height: 16px;
 }
 
 .greeting-body {

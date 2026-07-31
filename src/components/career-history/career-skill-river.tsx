@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-skill-river.css';
 
 const skillStreams = [
@@ -59,7 +60,7 @@ export class CareerSkillRiver extends Component {
                             <img src={entry.logo} alt="" height="42" width="42" />
                             <div>
                                 <strong>{entry.company}</strong>
-                                <span><img className="country-flag" src={entry.flag} alt="" aria-hidden="true" /> {entry.roles.length} {entry.roles.length === 1 ? 'role' : 'roles'}</span>
+                                <span><CountryFlag country={entry.country} /> {entry.roles.length} {entry.roles.length === 1 ? 'role' : 'roles'}</span>
                             </div>
                         </li>
                     ))}

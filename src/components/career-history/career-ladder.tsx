@@ -1,6 +1,7 @@
 import { Component, CSSProperties } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { careerEntries } from './career-data';
+import { CountryFlag } from '../country-flag/country-flag';
 import './career-ladder.css';
 
 const ladderRoles = careerEntries.flatMap((entry, companyIndex) =>
@@ -8,7 +9,6 @@ const ladderRoles = careerEntries.flatMap((entry, companyIndex) =>
         ...role,
         company: entry.company,
         country: entry.country,
-        flag: entry.flag,
         logo: entry.logo,
         website: entry.website,
         tenureId: entry.tenureId,
@@ -56,7 +56,7 @@ export class CareerLadder extends Component {
                                         <FaExternalLinkAlt aria-hidden="true" />
                                     </a>
                                     <span title={role.country}>
-                                        <img className="country-flag" src={role.flag} alt="" aria-hidden="true" /> {role.country}
+                                        <CountryFlag country={role.country} /> {role.country}
                                     </span>
                                 </div>
                                 <p>{role.title}</p>

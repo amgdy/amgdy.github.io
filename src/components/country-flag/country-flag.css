@@ -1,0 +1,9 @@
+.country-flag {
+    display: inline-block;
+    width: 1.5em;
+    height: 1em;
+    vertical-align: -0.12em;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 12%);
+    flex: none;
+}
