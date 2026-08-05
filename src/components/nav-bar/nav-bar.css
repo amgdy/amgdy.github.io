@@ -60,10 +60,16 @@
 .navbar-sections a {
     display: inline-flex;
     align-items: center;
+    gap: 7px;
     min-height: 44px;
     padding: 0 14px;
     border-bottom: 2px solid transparent;
     font-size: 15px;
+}
+
+.navbar-sections svg {
+    flex: 0 0 auto;
+    font-size: 14px;
 }
 
 .navbar-social {
@@ -150,6 +156,7 @@
 
     .navbar-sections a {
         justify-content: center;
+        gap: 6px;
         min-height: 38px;
         flex: 1 1 0;
         padding: 0 10px;

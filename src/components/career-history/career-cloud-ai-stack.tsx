@@ -6,14 +6,24 @@ import { CountryFlag } from '../country-flag/country-flag';
 import { getCareerYears } from '../../utils/career-duration';
 import './career-cloud-ai-stack.css';
 
-const microsoft = careerEntries[0];
-const engineeringTenures = careerEntries.slice(1, 4);
-const foundationTenures = careerEntries.slice(4);
+const getCurrentEmployer = () => {
+    const currentEmployer = careerEntries.find((entry) => entry.layer === 'current');
+
+    if (!currentEmployer) {
+        throw new Error('Career data must include a current employer.');
+    }
+
+    return currentEmployer;
+};
+
+const microsoft = getCurrentEmployer();
+const currentRole = microsoft.roles[0];
+const engineeringTenures = careerEntries.filter((entry) => entry.layer === 'engineering');
+const foundationTenures = careerEntries.filter((entry) => entry.layer === 'foundation');
+const roleCount = careerEntries.reduce((total, entry) => total + entry.roles.length, 0);
 
 export class CareerCloudAiStack extends Component {
     render() {
-        const careerYears = getCareerYears();
-
         return (
             <section id="career" className="career-cloud-stack" aria-labelledby="career-cloud-stack-heading">
                 <header className="career-cloud-stack-header">
@@ -21,9 +31,9 @@ export class CareerCloudAiStack extends Component {
                         <p>CAREER://PRODUCTION/ARCHITECTURE</p>
                         <h2 id="career-cloud-stack-heading">Cloud AI Career Stack</h2>
                     </div>
-                    <div className="career-cloud-stack-status" aria-label="Architecture status">
-                        <span><i aria-hidden="true" /> {careerYears}+ years online</span>
-                        <span>12 role deployments</span>
+                    <div className="career-cloud-stack-status" role="group" aria-label="Career summary">
+                        <span><i aria-hidden="true" /> {getCareerYears()} years of experience</span>
+                        <span>{roleCount} role deployments</span>
                     </div>
                 </header>
 
@@ -61,9 +71,15 @@ export class CareerCloudAiStack extends Component {
                                 <VscCopilot />
                             </div>
                             <div>
-                                <span>ACTIVE OUTPUT / 2025</span>
-                                <h3>{microsoft.roles[0].title}</h3>
-                                <p>Innovative AI applications connected to cloud architecture and engineering practice.</p>
+                                <div className="career-cloud-stack-current-meta">
+                                    <span>ACTIVE OUTPUT / {currentRole.startYear}</span>
+                                    <span className="career-cloud-stack-current-location">
+                                        <CountryFlag country={currentRole.country ?? microsoft.country} />
+                                        {currentRole.country ?? microsoft.country}
+                                    </span>
+                                </div>
+                                <h3>{currentRole.title}</h3>
+                                {currentRole.summary && <p>{currentRole.summary}</p>}
                             </div>
                             <strong>RUNNING</strong>
                         </div>
@@ -87,7 +103,13 @@ export class CareerCloudAiStack extends Component {
                             {microsoft.roles.slice(1).map((role) => (
                                 <li key={`${role.title}-${role.startYear}`}>
                                     <time dateTime={role.startYear}>{role.startYear}</time>
-                                    <span>{role.title}</span>
+                                    <span className="career-cloud-stack-role">
+                                        <span>{role.title}</span>
+                                        <small>
+                                            <CountryFlag country={role.country ?? microsoft.country} />
+                                            {role.country ?? microsoft.country}
+                                        </small>
+                                    </span>
                                 </li>
                             ))}
                         </ol>
@@ -98,7 +120,7 @@ export class CareerCloudAiStack extends Component {
                         <ol aria-label="Engineering company tenures">
                             {engineeringTenures.map((entry) => (
                                 <li key={entry.tenureId}>
-                                    <img src={entry.logo} alt="" height="46" width="46" />
+                                    <img src={entry.logo} alt="" height="46" width="46" loading="lazy" />
                                     <div>
                                         <h3>
                                             <a href={entry.website} target="_blank" rel="noreferrer">
@@ -125,6 +147,9 @@ export class CareerCloudAiStack extends Component {
                                 <li key={entry.tenureId}>
                                     <code>&lt;{entry.company.replace(/\s+/g, '-').toLowerCase()} /&gt;</code>
                                     <p>{entry.roles[0].title}</p>
+                                    <small>
+                                        <CountryFlag country={entry.country} /> {entry.country}
+                                    </small>
                                     <time dateTime={entry.roles[0].startYear}>{entry.roles[0].startYear}</time>
                                 </li>
                             ))}

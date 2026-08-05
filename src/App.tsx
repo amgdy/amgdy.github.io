@@ -3,8 +3,8 @@ import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import './App.css';
 import { NavBar, NavSection } from './components/nav-bar/nav-bar';
 import { Greeting } from './components/greetings/greetings';
-import { ProfessionalPresence } from './components/professional-presence/professional-presence';
-import { CareerCloudAiStack } from './components/career-history/career-history';
+import { ProfessionalContact, ProfessionalPresence } from './components/professional-presence/professional-presence';
+import { CareerCloudAiStack } from './components/career-history/career-cloud-ai-stack';
 import { Footer } from './components/footer/footer';
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('profile');
 
   useEffect(() => {
-    document.title = 'Ahmed Magdy | Senior Cloud & AI Apps Solution Engineer';
+    document.title = 'Ahmed Magdy | Copiloteer & Cloud AI Solution Engineer';
   }, []);
 
   useEffect(() => {
@@ -90,13 +90,13 @@ function App() {
         <Greeting />
         <ProfessionalPresence />
         <CareerCloudAiStack />
+        <ProfessionalContact />
       </main>
       <Footer />
       <button
         className={`scroll-cue scroll-cue--${scrollDirection}`}
         type="button"
         aria-label={scrollCueLabel}
-        title={scrollCueLabel}
         onClick={handleScrollCue}
       >
         {scrollDirection === 'down'

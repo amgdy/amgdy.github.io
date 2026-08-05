@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import './nav-bar.css';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaBriefcase, FaCode, FaGithub, FaLinkedin, FaUser } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 
 export type NavSection = 'profile' | 'work' | 'career';
@@ -21,9 +21,15 @@ export class NavBar extends Component<NavBarProps> {
                         <span className="navbar-brand-name">Ahmed Magdy</span>
                     </a>
                     <nav className="navbar-sections" aria-label="Primary navigation">
-                        <a href="#profile" aria-current={activeSection === 'profile' ? 'location' : undefined}>Profile</a>
-                        <a href="#work" aria-current={activeSection === 'work' ? 'location' : undefined}>Work</a>
-                        <a href="#career" aria-current={activeSection === 'career' ? 'location' : undefined}>Career</a>
+                        <a href="#profile" aria-current={activeSection === 'profile' ? 'location' : undefined}>
+                            <FaUser aria-hidden="true" /> Profile
+                        </a>
+                        <a href="#work" aria-current={activeSection === 'work' ? 'location' : undefined}>
+                            <FaCode aria-hidden="true" /> Work
+                        </a>
+                        <a href="#career" aria-current={activeSection === 'career' ? 'location' : undefined}>
+                            <FaBriefcase aria-hidden="true" /> Career
+                        </a>
                     </nav>
                     <nav className="navbar-social" aria-label="Social links">
                         <a

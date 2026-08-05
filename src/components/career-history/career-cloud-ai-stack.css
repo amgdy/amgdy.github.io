@@ -154,8 +154,8 @@
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.94);
     box-shadow: 0 8px 24px rgba(46, 64, 87, 0.07);
-    opacity: 0;
-    animation: career-cloud-stack-layer-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 1;
+    animation: career-cloud-stack-layer-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .career-cloud-stack-layer--ai {
@@ -214,6 +214,24 @@
     font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
     font-size: 9px;
     font-weight: 700;
+}
+
+.career-cloud-stack-current-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.career-cloud-stack-current-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.career-cloud-stack-current-location .country-flag {
+    width: 18px;
+    height: 12px;
 }
 
 .career-cloud-stack-current h3 {
@@ -305,6 +323,29 @@
     line-height: 1.35;
 }
 
+.career-cloud-stack-role {
+    min-width: 0;
+}
+
+.career-cloud-stack-role > span {
+    display: block;
+}
+
+.career-cloud-stack-role small {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    color: var(--color-ink-soft);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.career-cloud-stack-role .country-flag {
+    width: 16px;
+    height: 11px;
+}
+
 .career-cloud-stack-layer time {
     color: var(--color-accent);
     font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
@@ -330,8 +371,8 @@
     border: 1px solid var(--color-border);
     border-radius: 4px;
     background: #f7f9fa;
-    opacity: 0;
-    animation: career-cloud-stack-service-in 420ms ease-out forwards;
+    opacity: 1;
+    animation: career-cloud-stack-service-in 420ms ease-out both;
 }
 
 .career-cloud-stack-layer--services > ol > li:nth-child(1) {
@@ -415,6 +456,20 @@
     margin: 8px 42px 0 0;
     color: #dbe5ef;
     font-size: 13px;
+}
+
+.career-cloud-stack-layer--foundation small {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    color: #dbe5ef;
+    font-size: 10px;
+}
+
+.career-cloud-stack-layer--foundation small .country-flag {
+    width: 16px;
+    height: 11px;
 }
 
 .career-cloud-stack-layer--foundation time {

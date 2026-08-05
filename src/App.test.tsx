@@ -1,13 +1,35 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
-import { getCareerYears } from './utils/career-duration';
+import { getCareerDurationLabel, getCareerYears } from './utils/career-duration';
+
+class TestPointerEvent extends MouseEvent {
+  pointerId: number;
+  pointerType: string;
+
+  constructor(type: string, eventInit: PointerEventInit = {}) {
+    super(type, eventInit);
+    this.pointerId = eventInit.pointerId ?? 0;
+    this.pointerType = eventInit.pointerType ?? '';
+  }
+}
+
+Object.defineProperty(window, 'PointerEvent', {
+  configurable: true,
+  value: TestPointerEvent,
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+});
 
 test('renders Ahmed Magdy current professional profile', () => {
   render(<App />);
 
-  expect(document.title).toBe('Ahmed Magdy | Senior Cloud & AI Apps Solution Engineer');
+  expect(document.title).toBe('Ahmed Magdy | Copiloteer & Cloud AI Solution Engineer');
   expect(screen.getByRole('heading', { level: 1, name: 'Ahmed Magdy' })).toBeInTheDocument();
+  expect(screen.getByText('Copiloteer', { selector: '.greeting-brand' })).toBeInTheDocument();
   const welcome = screen.getByText(/Greetings!/);
   expect(welcome).toHaveTextContent('مَرْحَبًا - Greetings!');
   expect(welcome.querySelector('img.greeting-wave')).toHaveAttribute('src', '/waving-hand.svg');
@@ -15,17 +37,93 @@ test('renders Ahmed Magdy current professional profile', () => {
   expect(screen.getByText(/Senior Cloud & AI Apps Solution Engineer at/)).toHaveTextContent(
     'Senior Cloud & AI Apps Solution Engineer at Microsoft'
   );
-  expect(screen.getByText('Egypt', { selector: '.greeting-location > span' }).parentElement)
-    .toHaveTextContent('Egypt · Saudi Arabia');
-  expect(screen.getByText(new RegExp(`With over ${getCareerYears()} years`))).toBeInTheDocument();
-  expect(screen.getByText(/At Microsoft, I work with technical leaders/)).toHaveTextContent(
-    'Microsoft Foundry and AI models'
+  const profileMicrosoftLink = within(screen.getByRole('region', { name: 'Ahmed Magdy' }))
+    .getByRole('link', { name: 'Microsoft' });
+  expect(profileMicrosoftLink.querySelector('.microsoft-mark')?.children).toHaveLength(4);
+  expect(screen.getByText(/From Egypt/, { selector: '.greeting-location > span' }).parentElement)
+    .toHaveTextContent('From Egypt · Based in Saudi Arabia');
+  const careerSummary = screen.getByText(new RegExp(`With ${getCareerDurationLabel()}`));
+  expect(careerSummary).toHaveTextContent(
+    'software engineering, cloud solution architecture, technical presales, and AI'
   );
-  expect(screen.getByText(/My focus is practical/)).toBeInTheDocument();
-  expect(screen.getByRole('list', { name: 'Areas of expertise' })).toHaveTextContent(
-    'GitHub Copilot Microsoft Foundry AI Models'
+  expect(careerSummary).toHaveTextContent('secure, scalable, production-ready applications');
+  expect(careerSummary).not.toHaveTextContent('on Azure');
+  const microsoftSummary = screen.getByText(/At Microsoft, I partner with technical leaders/);
+  expect(microsoftSummary).toHaveTextContent(
+    'build agentic AI solutions'
   );
+  expect(microsoftSummary).toHaveTextContent(
+    'modern engineering practices, DevOps, automation, and AI-assisted development'
+  );
+  expect(microsoftSummary).not.toHaveTextContent('Microsoft Foundry');
+  expect(microsoftSummary).not.toHaveTextContent('GitHub Actions');
+  expect(microsoftSummary).not.toHaveTextContent('GitHub Copilot');
+  const expertise = screen.getByRole('list', { name: 'Areas of expertise' });
+  expect(within(expertise).getAllByRole('listitem').map((item) => item.textContent?.trim())).toEqual([
+    'Agentic AI',
+    'Cloud Architecture',
+    'App Modernization',
+    'DevOps & Automation',
+    'Developer Productivity',
+    'Software Engineering',
+  ]);
+  const technologyStack = screen.getByRole('list', { name: 'Technologies, products, and solutions' });
+  expect(within(technologyStack).getAllByRole('listitem').map((item) => item.textContent?.trim())).toEqual([
+    'Microsoft Azure',
+    'Microsoft Foundry',
+    'GitHub Copilot',
+    'GitHub Actions',
+    'Azure DevOps',
+    'Microsoft Copilot Studio',
+    'Azure OpenAI Service',
+    'Azure AI Search',
+    'Azure Kubernetes Service',
+    'Azure API Management',
+    'Azure Logic Apps',
+    'Microsoft Entra ID',
+    'Microsoft Agent Framework',
+    'Semantic Kernel',
+    'Visual Studio Code',
+    'Model Context Protocol',
+    '.NET',
+    'ASP.NET Core',
+    'React',
+    'TypeScript',
+    'JavaScript',
+    'Python',
+    'C#',
+  ]);
+  const stackToggle = screen.getByRole('button', { name: 'Pause technology stack' });
+  fireEvent.click(stackToggle);
+  expect(screen.getByRole('button', { name: 'Resume technology stack' })).toBeInTheDocument();
+  expect(document.querySelector('.greeting-stack-track')).toHaveClass('is-paused');
   expect(screen.getAllByRole('link', { name: 'LinkedIn' })).toHaveLength(2);
+});
+
+test('drags the technology stack and resumes automatic movement after release', () => {
+  render(<App />);
+
+  const viewport = screen.getByRole('group', { name: 'Draggable technology stack' });
+  const dragLayer = viewport.querySelector('.greeting-stack-drag') as HTMLElement;
+  const track = viewport.querySelector('.greeting-stack-track');
+  const setPointerCapture = jest.fn();
+  const releasePointerCapture = jest.fn();
+  Object.defineProperties(viewport, {
+    setPointerCapture: { configurable: true, value: setPointerCapture },
+    releasePointerCapture: { configurable: true, value: releasePointerCapture },
+  });
+
+  fireEvent.pointerDown(viewport, { button: 0, clientX: 200, pointerId: 7, pointerType: 'mouse' });
+  expect(viewport).toHaveClass('is-dragging');
+  expect(setPointerCapture).toHaveBeenCalledTimes(1);
+
+  fireEvent.pointerMove(viewport, { clientX: 280, pointerId: 7, pointerType: 'mouse' });
+  expect(dragLayer.style.getPropertyValue('--stack-drag-offset')).toBe('80px');
+
+  fireEvent.pointerUp(viewport, { clientX: 280, pointerId: 7, pointerType: 'mouse' });
+  expect(viewport).not.toHaveClass('is-dragging');
+  expect(track).not.toHaveClass('is-paused');
+  expect(releasePointerCapture).toHaveBeenCalledTimes(1);
 });
 
 test('provides direct and accessible profile navigation', () => {
@@ -35,6 +133,7 @@ test('provides direct and accessible profile navigation', () => {
   expect(within(navigation).getByRole('link', { name: 'Profile' })).toHaveAttribute('aria-current', 'location');
   expect(within(navigation).getByRole('link', { name: 'Work' })).toHaveAttribute('href', '#work');
   expect(within(navigation).getByRole('link', { name: 'Career' })).toHaveAttribute('href', '#career');
+  expect(navigation.querySelectorAll('svg')).toHaveLength(3);
   expect(screen.getByRole('link', { name: 'Ahmed Magdy profile' })).toHaveAttribute('href', '#profile');
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main-content');
 
@@ -65,28 +164,35 @@ test('marks the visible page section as current in the primary navigation', () =
   Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
 });
 
-test('shows current focus, verified public work, and a contact action', () => {
+test('shows verified public work and a contact action without a current-focus block', () => {
   render(<App />);
 
-  const presence = screen.getByRole('region', { name: 'Writing, Talks & Open Source' });
-  expect(within(presence).getByRole('heading', { name: 'Current Focus' })).toBeInTheDocument();
-  expect(within(presence).getByRole('list', { name: 'Current areas of focus' })).toHaveTextContent(
-    'Production AI applications GitHub Copilot & AI-assisted development Agentic coding loops Vibe coding & rapid prototyping Model serving Cloud-native modernization'
-  );
+  const presence = screen.getByRole('region', { name: 'Open Source & Community' });
+  expect(within(presence).queryByRole('heading', { name: 'Current Focus' })).not.toBeInTheDocument();
   expect(within(presence).getByRole('link', { name: 'View GitHub Copilot Insights Dashboard on GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/amgdy/github-copilot-insights-dashboard'
   );
-  expect(within(presence).getByRole('link', { name: /Connect on LinkedIn/i })).toHaveAttribute(
+  expect(within(presence).getByRole('link', { name: 'View all repositories on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/amgdy?tab=repositories'
+  );
+  const career = screen.getByRole('region', { name: 'Cloud AI Career Stack' });
+  const contact = screen.getByRole('region', { name: 'Start a conversation' });
+  expect(career.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(within(contact).getByRole('link', { name: /Connect on LinkedIn/i })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/ahmedmagdy'
   );
 });
 
-test('rounds career duration up from 2004', () => {
-  expect(getCareerYears(new Date(2004, 0, 1))).toBe(1);
-  expect(getCareerYears(new Date(2026, 11, 31))).toBe(23);
-  expect(getCareerYears(new Date(2027, 0, 1))).toBe(24);
+test('calculates elapsed career years from 2004', () => {
+  expect(getCareerYears(new Date(2004, 0, 1))).toBe(0);
+  expect(getCareerYears(new Date(2026, 11, 31))).toBe(22);
+  expect(getCareerYears(new Date(2027, 0, 1))).toBe(23);
+  expect(getCareerDurationLabel(new Date(2024, 0, 1))).toBe('two decades');
+  expect(getCareerDurationLabel(new Date(2026, 0, 1))).toBe('more than two decades');
+  expect(getCareerDurationLabel(new Date(2034, 0, 1))).toBe('three decades');
 });
 
 test('renders the social footer with location and current copyright year', () => {
@@ -107,7 +213,7 @@ test('renders Cloud AI Career Stack as the complete career history', () => {
 
   const careerHistory = screen.getByRole('region', { name: 'Cloud AI Career Stack' });
   const expectedRoleCounts: Record<string, number> = {
-    'Senior Cloud & AI Solution Engineer for Innovative AI Applications': 1,
+    'Senior Cloud & AI Apps Solution Engineer': 1,
     'Senior Azure Technology Specialist - Digital & App Innovation': 1,
     'Cloud Solution Architect - Engineering (App Innovation)': 1,
     'Senior Customer Engineer - AppDev': 1,
@@ -128,6 +234,27 @@ test('renders Cloud AI Career Stack as the complete career history', () => {
     'href',
     'https://www.microsoft.com/'
   );
+  const latestRole = within(careerHistory)
+    .getByText('Senior Cloud & AI Apps Solution Engineer')
+    .closest('.career-cloud-stack-current');
+  expect(latestRole).not.toBeNull();
+  expect(latestRole?.querySelector('.career-cloud-stack-current-location .country-flag')).toBeInTheDocument();
+  expect(latestRole).toHaveTextContent('Saudi Arabia');
+  expect(within(careerHistory).getByRole('group', { name: 'Career summary' })).toHaveTextContent(
+    `${getCareerYears()} years of experience`
+  );
+  ['Senior Premier Field Engineer', 'Premier Field Engineer'].forEach((roleName) => {
+    const role = within(careerHistory).getByText(roleName).closest('li');
+    expect(role).not.toBeNull();
+    expect(role).toHaveTextContent('Egypt');
+    expect(role?.querySelector('.career-cloud-stack-role .country-flag')).toBeInTheDocument();
+  });
+  ['Senior Web Developer', 'Technical Support'].forEach((roleName) => {
+    const role = within(careerHistory).getByText(roleName).closest('li');
+    expect(role).not.toBeNull();
+    expect(role).toHaveTextContent('Egypt');
+    expect(role?.querySelector('.career-cloud-stack-layer--foundation .country-flag')).toBeInTheDocument();
+  });
   expect(within(careerHistory).getAllByRole('link', { name: 'SURE International Technology' })).toHaveLength(2);
   expect(within(careerHistory).getByRole('link', { name: 'ITWORX' })).toHaveAttribute(
     'href',
@@ -140,10 +267,13 @@ test('scrolls down to career history and back to the top from the floating cue',
   const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
 
   render(<App />);
+  const career = document.getElementById('career');
+
+  expect(career).not.toBeNull();
+  jest.spyOn(career as HTMLElement, 'getBoundingClientRect').mockReturnValue({ top: 720 } as DOMRect);
   fireEvent.click(screen.getByRole('button', { name: 'Scroll to career history' }));
 
-  expect(scrollTo).toHaveBeenCalledWith({ behavior: 'smooth', top: 0 });
-  expect(document.getElementById('career')).toBeInTheDocument();
+  expect(scrollTo).toHaveBeenCalledWith({ behavior: 'smooth', top: 720 });
 
   fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
 
