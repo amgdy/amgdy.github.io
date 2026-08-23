@@ -22,4 +22,8 @@ test('career entries contain complete public links and role locations', () => {
 
     const currentEmployer = careerEntries.find((entry) => entry.layer === 'current');
     expect(currentEmployer?.roles[0].title).toBe(CURRENT_ROLE_TITLE);
+    expect(currentEmployer?.company).toBe('Microsoft');
+    currentEmployer?.roles.forEach((role) => {
+        expect(role.country ?? currentEmployer.country).toBe('Saudi Arabia');
+    });
 });

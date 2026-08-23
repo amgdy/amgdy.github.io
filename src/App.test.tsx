@@ -246,7 +246,7 @@ test('renders Cloud AI Career Stack as the complete career history', () => {
   ['Senior Premier Field Engineer', 'Premier Field Engineer'].forEach((roleName) => {
     const role = within(careerHistory).getByText(roleName).closest('li');
     expect(role).not.toBeNull();
-    expect(role).toHaveTextContent('Egypt');
+    expect(role).toHaveTextContent('Saudi Arabia');
     expect(role?.querySelector('.career-cloud-stack-role .country-flag')).toBeInTheDocument();
   });
   ['Senior Web Developer', 'Technical Support'].forEach((roleName) => {

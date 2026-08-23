@@ -33,7 +33,7 @@ export const careerEntries: CareerEntry[] = [
             { title: 'Cloud Solution Architect - Engineering (App Innovation)', startYear: '2022' },
             { title: 'Senior Customer Engineer - AppDev', startYear: '2020' },
             { title: 'Senior Premier Field Engineer', startYear: '2020' },
-            { title: 'Premier Field Engineer', startYear: '2016'},
+            { title: 'Premier Field Engineer', startYear: '2016' },
         ],
         tenureId: 'microsoft-2016',
         logo: `${process.env.PUBLIC_URL}/career-logos/microsoft.jpg`,
