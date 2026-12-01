@@ -1,0 +1,200 @@
+/*
+ * Default typography: Microsoft brand type (Segoe Sans + Segoe Serif, Cascadia Code for code).
+ * The editorial option (Georgia display, mono labels) is opt-in via <html data-type="editorial">,
+ * so everything here applies unless that attribute is set.
+ *
+ * The Segoe Sans / Segoe Serif files are licensed for Microsoft materials and may not be
+ * redistributed, so none are bundled; the stacks only name locally installed fonts.
+ * Each stack falls back in this order:
+ *   1. Segoe Sans / Segoe Serif, or Cascadia Code / Mono (ships with Windows 11)
+ *   2. the editorial picks: Aptos, Georgia, SF Mono
+ *   3. Windows defaults: Segoe UI Variable, Segoe UI, Cambria, Consolas
+ *   4. macOS defaults: San Francisco (-apple-system), Helvetica Neue, New York, Menlo
+ *   5. the platform's own system and generic families
+ */
+:root {
+  --sans-display: "Segoe Sans Display", "Segoe Sans", "Aptos Display", Aptos,
+    "Segoe UI Variable Display", "Segoe UI",
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --sans-text: "Segoe Sans Text", "Segoe Sans", Aptos,
+    "Segoe UI Variable Text", "Segoe UI",
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --serif-display: "Segoe Serif Display", "Segoe Serif", Georgia,
+    Cambria, "Times New Roman",
+    ui-serif, "New York", Times, serif;
+  --code-font: "Cascadia Code", "Cascadia Mono", "SFMono-Regular",
+    Consolas,
+    ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+}
+
+:root:not([data-type="editorial"]) {
+  --mono-font: var(--code-font);
+  --display-font: var(--sans-display);
+  --label-font: var(--sans-text);
+  /* Optical size in points: Small 5 (<= 8.5pt), Text 10.5, Display 36 (>= 18pt / 24px). */
+  --opsz: 10.5;
+}
+
+/* `font` shorthands in component CSS reset font-variation-settings, so re-apply the
+   inherited optical size on every element and let each role set --opsz. */
+:root:not([data-type="editorial"]) *,
+:root:not([data-type="editorial"]) *::before,
+:root:not([data-type="editorial"]) *::after {
+  font-variation-settings: "opsz" var(--opsz);
+}
+
+:root:not([data-type="editorial"]) body {
+  font-family: var(--sans-text);
+  line-height: 1.5;
+}
+
+:where(:root:not([data-type="editorial"])) :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+:root:not([data-type="editorial"]) p {
+  text-wrap: pretty;
+}
+
+/* Code-like surfaces keep the monospace face. */
+:root:not([data-type="editorial"]) :is(.agent-run, kbd, .ask-esc, code) {
+  --label-font: var(--mono-font);
+}
+
+:root:not([data-type="editorial"]) code {
+  font-family: var(--mono-font);
+}
+
+/* Serif Display italics accent the name and section titles; keep the rest of the copy upright. */
+:root:not([data-type="editorial"]) .greeting h1 {
+  --opsz: 24;
+  font-family: var(--serif-display);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+:root:not([data-type="editorial"]) .greeting h1 em {
+  font-style: italic;
+  font-weight: inherit;
+}
+
+:root:not([data-type="editorial"]) :is(.what-i-do, .region, .career-spine, .professional-presence) h2 {
+  --opsz: 24;
+  font-family: var(--serif-display);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+:root:not([data-type="editorial"]) .region-counters dd {
+  --opsz: 36;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* Subheads: Semibold at 1.2. */
+:root:not([data-type="editorial"]) :is(.greeting-title, .career-position h3, .professional-projects h3) {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (min-width: 960px) {
+  :root:not([data-type="editorial"]) .professional-projects li:first-child h3 {
+    --opsz: 36;
+  }
+}
+
+:root:not([data-type="editorial"]) :is(
+  .greeting-actions a,
+  .career-archive summary,
+  .site-footer-identity strong,
+  .navbar-brand-mark,
+  .project-stars
+),
+:root:not([data-type="editorial"]) .career-archive summary::before {
+  font-weight: 600;
+}
+
+/* Body copy at 1.5. */
+:root:not([data-type="editorial"]) :is(.greeting-bio, .professional-projects p, .ask-answer-text) {
+  line-height: 1.5;
+}
+
+/* Small optical size for captions under 8.5pt. */
+:root:not([data-type="editorial"]) :is(.ask-group-label, .region-counters dt, .professional-projects small, .portrait-index) {
+  --opsz: 5;
+}
+
+/* Segoe Serif as the accent: upright numerals and monogram. */
+:root:not([data-type="editorial"]) .chapter-number {
+  --opsz: 24;
+  font-family: var(--serif-display);
+  font-style: normal;
+  font-weight: 350;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+:root:not([data-type="editorial"]) .portrait-monogram {
+  --opsz: 24;
+  font-family: var(--serif-display);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+:root:not([data-type="editorial"]) .greeting-brand [lang="ar"] {
+  font: 600 1.25rem "Segoe Sans Text", "Segoe Sans", "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* No glow on type, even mid-animation. */
+:root:not([data-type="editorial"]) .ghost-suggestion {
+  text-shadow: none !important;
+}
+
+/* Type only moves, fades or scales evenly here: swap the rotating and squashing letter
+   animations for translate-only versions. Cards, chips and icons keep their motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root:not([data-type="editorial"]) .bouncy-letter { animation-name: seg-letter-drop; }
+  :root:not([data-type="editorial"]) .bouncy-glyph.is-hopping { animation-name: seg-letter-hop; }
+  :root:not([data-type="editorial"]) .in-view .chapter-number { animation-name: seg-rise; }
+  :root:not([data-type="editorial"]) .career-spine-timeline .in-view .career-date { animation-name: seg-rise; }
+  :root:not([data-type="editorial"]) .career-date span { animation-name: seg-now-hop; }
+  :root:not([data-type="editorial"]) .region-counters dd .is-final { animation-name: seg-number-land; }
+  :root:not([data-type="editorial"]) .greeting-actions a:first-child:hover { animation-name: seg-nudge; }
+
+  @keyframes seg-letter-drop {
+    from { opacity: 0; transform: translateY(-.9em); }
+    35% { opacity: 1; }
+  }
+  @keyframes seg-letter-hop {
+    0%, 100% { transform: none; }
+    45% { transform: translateY(-.28em); color: #ffd39a; }
+    70% { transform: translateY(0); }
+    85% { transform: translateY(-.04em); }
+  }
+  @keyframes seg-rise {
+    from { opacity: 0; transform: translateY(-18px); }
+    25% { opacity: 1; }
+  }
+  @keyframes seg-now-hop {
+    0%, 22%, 100% { transform: none; }
+    5% { transform: translateY(-5px); }
+    10% { transform: translateY(0); }
+    14% { transform: translateY(-2px); }
+  }
+  @keyframes seg-number-land {
+    from { transform: translateY(-.2em); }
+  }
+  @keyframes seg-nudge {
+    0%, 100% { transform: none; }
+    30% { transform: translateY(-4px); }
+    60% { transform: translateY(1px); }
+  }
+}

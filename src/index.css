@@ -1,10 +1,66 @@
 :root {
-  --color-ink: #2e4057;
-  --color-ink-soft: #4d6077;
-  --color-accent: #80381a;
-  --color-accent-dark: #62270f;
-  --color-border: #d8dee6;
-  --color-surface: #ffffff;
+  --color-ink: #101b32;
+  --color-ink-soft: #48566c;
+  --color-accent: #136c64;
+  --color-accent-dark: #0b514d;
+  --color-border: #cdd9dc;
+  --color-surface: #f3f7f6;
+  --color-lime: #a4ffdb;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --label-font: 'SFMono-Regular', Consolas, monospace;
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out-back: cubic-bezier(.18, 1.25, .4, 1);
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121,
+      1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%,
+      .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  margin: 0;
+  font: 600 .72rem/1.5 var(--label-font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.employer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  vertical-align: middle;
+  color: inherit;
+  text-underline-offset: .18em;
+}
+
+.employer-link img {
+  flex: none;
+  width: 1.65em;
+  height: 1.65em;
+  padding: 2px;
+  object-fit: contain;
+  border: 1px solid #b8c5cc;
+  border-radius: .35em;
+  background: white;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 html {
@@ -31,5 +87,30 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .employer-link:hover img,
+  .employer-link:focus-visible img {
+    animation: logo-boing .7s var(--ease-spring);
+  }
+  :hover > .country-flag {
+    transform-origin: left center;
+    animation: flag-flap .9s ease-in-out;
+  }
+  @keyframes logo-boing {
+    0% { transform: none; }
+    25% { transform: rotate(-14deg) scale(1.25); }
+    50% { transform: rotate(10deg) scale(.92); }
+    75% { transform: rotate(-5deg) scale(1.06); }
+    100% { transform: none; }
+  }
+  @keyframes flag-flap {
+    0%, 100% { transform: none; }
+    20% { transform: skewY(-8deg) scaleX(.94); }
+    40% { transform: skewY(6deg) scaleX(1.04); }
+    60% { transform: skewY(-4deg) scaleX(.97); }
+    80% { transform: skewY(2deg); }
   }
 }

@@ -23,7 +23,7 @@ export class CareerElevation extends Component {
                     <p>Each milestone marks a new role; larger beacons signal a new company chapter.</p>
                 </header>
                 <div className="career-elevation-map">
-                    <svg viewBox="0 0 1000 550" role="img" aria-label="Ascending career route from Technical Support to Senior Cloud and AI Solution Engineer">
+                    <svg viewBox="0 0 1000 550" role="img" aria-label={`Ascending career route from ${elevationPoints[0].title} to ${elevationPoints[elevationPoints.length - 1].title}`}>
                         <defs>
                             <linearGradient id="career-elevation-fill" x1="0" y1="1" x2="0.8" y2="0">
                                 <stop offset="0" stopColor="#2e4057" stopOpacity="0.12" />

@@ -3,15 +3,14 @@
     top: 0;
     z-index: 40;
     border-bottom: 1px solid rgba(46, 64, 87, 0.14);
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 6px 20px rgba(46, 64, 87, 0.07);
+    background: rgba(243, 247, 246, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 }
 
 .navbar {
     display: grid;
-    grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 24px;
     min-height: 64px;
@@ -20,7 +19,7 @@
     padding: 8px 24px;
 }
 
-.navbar a {
+.navbar > a, .navbar > :where(nav) a {
     color: var(--color-ink);
     font-weight: 600;
     text-decoration: none;
@@ -39,9 +38,9 @@
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 4px;
+    border-radius: 50%;
     background: var(--color-ink);
-    color: #ffffff;
+    color: var(--color-lime);
     font-size: 13px;
     font-weight: 700;
 }
@@ -55,6 +54,9 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
 }
 
 .navbar-sections a {
@@ -63,7 +65,7 @@
     gap: 7px;
     min-height: 44px;
     padding: 0 14px;
-    border-bottom: 2px solid transparent;
+    border-radius: 2rem;
     font-size: 15px;
 }
 
@@ -102,31 +104,30 @@
 
 .navbar-sections a:hover,
 .navbar-sections a:focus-visible {
-    border-bottom-color: var(--color-accent);
+    background: #dcece8;
 }
 
 .navbar-sections a[aria-current="location"] {
-    border-bottom-color: var(--color-accent);
-    background: rgba(128, 56, 26, 0.08);
-    color: var(--color-accent-dark);
+    background: var(--color-ink);
+    color: white;
 }
 
 .navbar-social a:hover,
 .navbar-social a:focus-visible {
-    background: rgba(128, 56, 26, 0.1);
+    background: #dcece8;
     color: var(--color-accent-dark);
 }
 
-.navbar a:focus-visible {
+.navbar > a:focus-visible, .navbar > :where(nav) a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 920px) {
     .navbar {
         grid-template-columns: auto 1fr auto;
         gap: 2px 8px;
-        min-height: 92px;
+        min-height: 58px;
         padding: 6px 10px;
     }
 
@@ -149,8 +150,9 @@
     }
 
     .navbar-sections {
-        grid-column: 1 / -1;
-        grid-row: 2;
+        grid-column: 2;
+        justify-self: end;
+        justify-content: flex-end;
         gap: 0;
     }
 
@@ -158,15 +160,13 @@
         justify-content: center;
         gap: 6px;
         min-height: 38px;
-        flex: 1 1 0;
+        flex: 0 1 auto;
         padding: 0 10px;
         font-size: 14px;
     }
 
     .navbar-social {
-        grid-column: 3;
-        grid-row: 1;
-        gap: 0;
+        display: none;
     }
 
     .navbar-social a {
@@ -176,5 +176,53 @@
 
     .navbar-social svg {
         font-size: 17px;
+    }
+}
+@media screen and (max-width: 480px) {
+    .navbar-sections a { padding-inline: 8px; }
+    .navbar-sections svg { display: none; }
+}
+@media screen and (max-width: 360px) {
+    .navbar { column-gap: 4px; padding-inline: 6px; }
+    .navbar-sections a { padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .navbar-brand-mark {
+        transition: transform .7s var(--ease-spring);
+    }
+
+    .navbar-brand:hover .navbar-brand-mark,
+    .navbar-brand:focus-visible .navbar-brand-mark {
+        transform: rotate(-360deg) scale(1.12);
+    }
+
+    .navbar-sections a[aria-current="location"] {
+        animation: pill-pop .55s var(--ease-spring);
+    }
+
+    .navbar-sections a:hover svg,
+    .navbar-social a:hover svg {
+        animation: icon-hop .6s var(--ease-spring);
+    }
+
+    .navbar-social a:hover svg {
+        animation-name: icon-wiggle;
+    }
+
+    @keyframes pill-pop {
+        from { transform: scale(.7, .85); }
+    }
+
+    @keyframes icon-hop {
+        0%, 100% { transform: none; }
+        35% { transform: translateY(-5px) scale(.9, 1.15); }
+        65% { transform: translateY(0) scale(1.15, .88); }
+    }
+
+    @keyframes icon-wiggle {
+        0%, 100% { transform: none; }
+        20% { transform: rotate(-18deg) scale(1.2); }
+        45% { transform: rotate(14deg); }
+        70% { transform: rotate(-7deg); }
     }
 }

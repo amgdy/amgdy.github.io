@@ -1,0 +1,37 @@
+.career-flight { position: relative; }
+.career-flyer { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .career-flyer {
+        position: absolute; z-index: 3; top: 0; left: 0; display: block; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+        pointer-events: none; will-change: transform;
+    }
+    .reveal-ready .career-flight:not(:has(li.in-view)) .career-flyer { visibility: hidden; }
+    .career-flyer-badge {
+        position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+        background: var(--color-ink); color: var(--color-lime);
+        box-shadow: 0 0 0 4px var(--color-surface), 0 10px 22px #10203a40;
+        transition: background-color .25s ease, color .25s ease;
+    }
+    .career-flight:has(li.in-view) .career-flyer-badge { animation: flyer-in .9s .35s var(--ease-spring) backwards; }
+    .career-flyer[data-cruising] .career-flyer-badge { background: var(--color-lime); color: var(--color-ink); }
+    .career-flyer-icon { display: grid; place-items: center; animation: flyer-swap .45s var(--ease-spring); }
+    .career-flyer-icon svg { width: 16px; height: 16px; }
+    .career-flyer-plane { transform: rotate(var(--heading, 180deg)); }
+    .career-flyer-trail {
+        position: absolute; top: 50%; left: 50%; width: 4px; height: 100px; margin-left: -2px; border-radius: 4px;
+        background: linear-gradient(#136c64d9, #a4ffdb99 55%, #a4ffdb00);
+        transform-origin: 50% 0;
+        transform: rotate(var(--heading, 180deg)) scaleY(calc(var(--trail, 0) / 100));
+    }
+    @keyframes flyer-in {
+        from { opacity: 0; transform: translateY(-70px) scale(.2) rotate(-200deg); }
+        40% { opacity: 1; }
+    }
+    @keyframes flyer-swap { from { transform: scale(0) rotate(-140deg); } }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    .career-flyer { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+    .career-flyer-icon svg { width: 14px; height: 14px; }
+}

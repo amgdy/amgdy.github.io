@@ -80,7 +80,7 @@
 
 @media screen and (max-width: 640px) {
     .site-footer {
-        padding: 28px 18px 96px;
+        padding: 28px 18px;
         text-align: center;
     }
 
@@ -99,5 +99,16 @@
 
     .site-footer-inner > p {
         margin-top: 18px;
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .site-footer a:hover svg {
+        animation: footer-hop .6s var(--ease-spring);
+    }
+
+    @keyframes footer-hop {
+        0%, 100% { transform: none; }
+        35% { transform: translateY(-6px) rotate(-12deg) scale(1.2); }
+        65% { transform: translateY(0) scale(1.15, .85); }
     }
 }

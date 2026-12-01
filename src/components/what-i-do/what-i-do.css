@@ -1,0 +1,112 @@
+.what-i-do {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: center;
+    max-width: 1240px; margin: auto; padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 56px); text-align: left;
+}
+.what-i-do .eyebrow { color: var(--color-accent); }
+.what-i-do h2, .region h2 {
+    margin: .25em 0 0; font: 400 clamp(2.4rem, 4.5vw, 4.2rem)/1.06 var(--display-font); letter-spacing: -.055em;
+}
+.focus-areas { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.focus-areas li {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--color-border);
+    border-radius: 2rem; background: #fff; color: var(--color-ink); font-size: .9rem; font-weight: 600;
+    box-shadow: 0 3px 0 #cdd9dc;
+}
+.focus-areas li:nth-child(3n + 1) svg { color: var(--color-accent); }
+.focus-areas li:nth-child(3n + 2) svg { color: #5b4bb7; }
+.focus-areas li:nth-child(3n) svg { color: #1d63c2; }
+
+.agent-run {
+    min-width: 0; margin: 0; overflow: hidden; border: 1px solid #2c3d5b; border-radius: 18px;
+    background: radial-gradient(ellipse at 100% 0, #1d3a63, transparent 55%), #0b1428;
+    box-shadow: 0 24px 60px #0b17303d, 0 0 0 6px #ffffff;
+    color: #d9e3f1; font: .9rem/1.6 var(--label-font);
+}
+.agent-run-bar {
+    display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px 6px 16px;
+    border-bottom: 1px solid #22314b; color: #8da2bd; font-size: .72rem; letter-spacing: .06em;
+}
+.agent-run-lights { display: flex; gap: 6px; }
+.agent-run-lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff8a80; }
+.agent-run-lights i:nth-child(2) { background: #ffd39a; }
+.agent-run-lights i:nth-child(3) { background: var(--color-lime); }
+.agent-run-title { flex: 1; min-width: 0; white-space: nowrap; }
+.agent-run-bar button {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid #34486a;
+    border-radius: 2rem; background: transparent; color: #d9e3f1; font: inherit; cursor: pointer;
+}
+.agent-run-bar button:hover { border-color: var(--color-lime); color: var(--color-lime); }
+.agent-run-bar button:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+.agent-run-body { padding: 18px clamp(16px, 3vw, 26px) 22px; }
+.agent-run-body p, .agent-run-body ol { margin: 0; }
+.agent-run-prompt { min-height: 3.2em; color: #f5fbff; overflow-wrap: anywhere; }
+.agent-run-prompt > span:first-child { color: var(--color-lime); font-weight: 700; }
+.agent-run-caret {
+    display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: var(--color-lime);
+}
+.agent-run ol { display: grid; gap: 4px; margin-top: 10px; padding: 0; list-style: none; }
+.agent-run li { display: grid; grid-template-columns: 1.4em 4.6em minmax(0, 1fr); align-items: baseline; }
+.agent-run-icon { color: #ffd39a; }
+.agent-run-label { color: #9dcaff; }
+.agent-run-detail { color: #d9e3f1; }
+.agent-run li.is-done .agent-run-detail::after { content: ' ✓'; color: var(--color-lime); }
+.agent-run .is-pending { visibility: hidden; }
+.agent-run li.is-running .agent-run-icon {
+    display: inline-block; width: .8em; height: .8em; border: 2px solid #ffd39a; border-right-color: transparent;
+    border-radius: 50%; color: transparent; overflow: hidden;
+}
+.agent-run li.is-running .agent-run-detail { color: #8da2bd; }
+.agent-run-body .agent-run-done {
+    position: relative; display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed #2c3d5b; color: var(--color-lime); font-weight: 700;
+}
+.agent-run-live {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border-radius: 2rem;
+    background: #a4ffdb1f; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.agent-run-live::before { width: 7px; height: 7px; content: ''; border-radius: 50%; background: var(--color-lime); }
+.agent-run-done .confetti { inset: 50% auto auto 5.5em; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .what-i-do header.in-view .focus-areas li {
+        animation: chip-pop .7s calc(var(--i) * 70ms + .35s) var(--ease-spring) backwards;
+    }
+    .focus-areas li { transition: transform .5s var(--ease-spring), box-shadow .3s ease; }
+    .focus-areas li:nth-child(odd):hover { transform: translateY(-3px) rotate(-3deg); box-shadow: 0 6px 0 #cdd9dc; }
+    .focus-areas li:nth-child(even):hover { transform: translateY(-3px) rotate(3deg); box-shadow: 0 6px 0 #cdd9dc; }
+    .focus-areas li:hover svg { animation: icon-hop .6s var(--ease-spring); }
+    .what-i-do header .chapter-number { transform-origin: 30% 10%; }
+    .what-i-do header.in-view .chapter-number,
+    .region header.in-view .chapter-number { animation: number-swing 1.6s .2s var(--ease-spring) backwards; }
+    .agent-run { --reveal-tilt: 3deg; }
+    .agent-run-caret { animation: caret-blink .9s steps(1) infinite; }
+    .agent-run li.is-done, .agent-run li.is-running { animation: line-in .45s var(--ease-out-back); }
+    .agent-run li.is-done .agent-run-icon { display: inline-block; animation: diamond-pop .5s var(--ease-spring); }
+    .agent-run li.is-running .agent-run-icon { animation: spin .7s linear infinite; }
+    .agent-run-done.is-done span:first-child { animation: chip-pop .6s var(--ease-spring); }
+    .agent-run-done.is-done .agent-run-live { animation: chip-pop .6s .15s var(--ease-spring) backwards; }
+    .agent-run-done.is-done .agent-run-live::before { animation: live-pulse 1.8s .8s ease-out 2; }
+    .agent-run-bar button:hover svg { animation: spin .6s var(--ease-out-back); }
+    @keyframes chip-pop {
+        from { opacity: 0; transform: translateY(18px) scale(.4) rotate(-12deg); }
+        50% { opacity: 1; }
+    }
+    @keyframes line-in { from { opacity: 0; transform: translateX(-14px); } }
+    @keyframes diamond-pop { from { transform: scale(2.2) rotate(180deg); color: var(--color-lime); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes live-pulse {
+        0% { box-shadow: 0 0 0 0 #a4ffdbb3; }
+        70%, 100% { box-shadow: 0 0 0 8px #a4ffdb00; }
+    }
+}
+@media (max-width: 760px) {
+    .what-i-do { grid-template-columns: 1fr; padding: 40px 20px; }
+    .what-i-do .chapter-number { float: right; margin: 0; font-size: 3rem; }
+    .agent-run { font-size: .8rem; }
+    .agent-run li { grid-template-columns: 1.4em 4.2em minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .agent-run-bar button { width: 34px; padding: 0; justify-content: center; }
+    .agent-run-again { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

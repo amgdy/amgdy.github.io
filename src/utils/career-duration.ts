@@ -1,8 +1,11 @@
 export const CAREER_START_YEAR = 2004;
 
-export const getCareerYears = (asOf = new Date()) => (
-  Math.max(0, asOf.getFullYear() - CAREER_START_YEAR)
-);
+// Rounded up: a year that has started counts as a full year in tech.
+export const getCareerYears = (asOf = new Date()) => {
+  const completed = asOf.getFullYear() - CAREER_START_YEAR;
+  if (completed < 0) return 0;
+  return asOf > new Date(asOf.getFullYear(), 0, 1) ? completed + 1 : completed;
+};
 
 const NUMBER_WORDS = [
   'zero', 'one', 'two', 'three', 'four',

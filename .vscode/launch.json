@@ -4,7 +4,7 @@
         {
             "type": "node-terminal",
             "request": "launch",
-            "name": "Start and Debug React App",
+            "name": "Start and Debug Vite App",
             "command": "npm start",
             "cwd": "${workspaceFolder}",
             "serverReadyAction": {

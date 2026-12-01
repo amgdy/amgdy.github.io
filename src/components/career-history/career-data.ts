@@ -1,7 +1,9 @@
 export type CareerCountry = 'Saudi Arabia' | 'Egypt';
 export type CareerLayer = 'current' | 'engineering' | 'foundation';
 
-export const CURRENT_ROLE_TITLE = 'Senior Cloud & AI Apps Solution Engineer';
+const careerLogo = (file: string) => `${import.meta.env.BASE_URL}career-logos/${file}`;
+
+export const CURRENT_ROLE_TITLE = 'MEA Lead Solution Engineer, AI & Apps';
 
 export interface CareerRole {
     title: string;
@@ -26,8 +28,11 @@ export const careerEntries: CareerEntry[] = [
         roles: [
             {
                 title: CURRENT_ROLE_TITLE,
+                startYear: '2026',
+            },
+            {
+                title: 'Senior Cloud & AI Apps Solution Engineer',
                 startYear: '2025',
-                summary: 'Innovative AI applications connected to cloud architecture and engineering practice.',
             },
             { title: 'Senior Azure Technology Specialist - Digital & App Innovation', startYear: '2023' },
             { title: 'Cloud Solution Architect - Engineering (App Innovation)', startYear: '2022' },
@@ -36,7 +41,7 @@ export const careerEntries: CareerEntry[] = [
             { title: 'Premier Field Engineer', startYear: '2016' },
         ],
         tenureId: 'microsoft-2016',
-        logo: `${process.env.PUBLIC_URL}/career-logos/microsoft.jpg`,
+        logo: careerLogo('microsoft.jpg'),
         website: 'https://www.microsoft.com/',
         country: 'Saudi Arabia',
         layer: 'current',
@@ -45,7 +50,7 @@ export const careerEntries: CareerEntry[] = [
         company: 'SURE International Technology',
         roles: [{ title: 'Team Leader', startYear: '2013' }],
         tenureId: 'sure-2013',
-        logo: `${process.env.PUBLIC_URL}/career-logos/sure.jpg`,
+        logo: careerLogo('sure.jpg'),
         website: 'https://sure.com.sa/en/',
         country: 'Saudi Arabia',
         layer: 'engineering',
@@ -54,7 +59,7 @@ export const careerEntries: CareerEntry[] = [
         company: 'ITWORX',
         roles: [{ title: 'Senior Software Engineer', startYear: '2012' }],
         tenureId: 'itworx-2012',
-        logo: `${process.env.PUBLIC_URL}/career-logos/itworx.jpg`,
+        logo: careerLogo('itworx.jpg'),
         website: 'https://www.itworx.com/',
         country: 'Egypt',
         layer: 'engineering',
@@ -66,7 +71,7 @@ export const careerEntries: CareerEntry[] = [
             { title: 'Senior Software Engineer', startYear: '2011' },
         ],
         tenureId: 'sure-2011',
-        logo: `${process.env.PUBLIC_URL}/career-logos/sure.jpg`,
+        logo: careerLogo('sure.jpg'),
         website: 'https://sure.com.sa/en/',
         country: 'Egypt',
         layer: 'engineering',
@@ -75,7 +80,7 @@ export const careerEntries: CareerEntry[] = [
         company: 'Salis IT Services',
         roles: [{ title: 'Senior Web Developer', startYear: '2005' }],
         tenureId: 'salis-2005',
-        logo: `${process.env.PUBLIC_URL}/career-logos/salis.jpg`,
+        logo: careerLogo('salis.jpg'),
         website: 'https://www.salis-it.com/',
         country: 'Egypt',
         layer: 'foundation',
@@ -84,7 +89,7 @@ export const careerEntries: CareerEntry[] = [
         company: 'SEKEM',
         roles: [{ title: 'Technical Support', startYear: '2004' }],
         tenureId: 'sekem-2004',
-        logo: `${process.env.PUBLIC_URL}/career-logos/sekem.png`,
+        logo: careerLogo('sekem.png'),
         website: 'https://sekem.com/',
         country: 'Egypt',
         layer: 'foundation',

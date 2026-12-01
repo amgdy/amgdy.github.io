@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-01T15:14:36.988Z",
+  "user": {
+    "publicRepos": 55,
+    "followers": 160
+  },
+  "repos": {
+    "github-copilot-insights-dashboard": {
+      "stars": 34,
+      "forks": 17,
+      "pushedAt": "2026-07-24T18:40:18Z",
+      "language": "TypeScript"
+    },
+    "copilot-finops-automation": {
+      "stars": 28,
+      "forks": 7,
+      "pushedAt": "2026-11-30T09:21:36Z",
+      "language": "JavaScript"
+    },
+    "rfp-analyzer": {
+      "stars": 6,
+      "forks": 1,
+      "pushedAt": "2026-05-05T18:56:30Z",
+      "language": "Python"
+    },
+    "signature-studio": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01T04:36:48Z",
+      "language": "TypeScript"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+.type-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--color-ink);
+    cursor: pointer;
+}
+
+.type-toggle[aria-pressed="true"] {
+    border-color: var(--color-ink);
+    background: var(--color-lime);
+}
+
+.type-toggle:hover,
+.type-toggle:focus-visible {
+    border-color: var(--color-accent);
+}
+
+.type-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Small phones keep the original nav; "Switch typography" stays in the Ask palette. */
+@media (max-width: 420px) {
+    .type-toggle {
+        display: none;
+    }
+}
+
+/* Each face keeps its own family so the button previews the active option in either theme. */
+.type-toggle-face {
+    display: block;
+    line-height: 1;
+}
+
+.type-toggle-face.is-editorial {
+    font: italic 400 18px/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.04em;
+}
+
+.type-toggle-face.is-segoe {
+    --opsz: 36;
+    font: 600 15px/1 var(--sans-display);
+    font-variation-settings: "opsz" 36;
+}
+
+/* The circular reveal is driven from use-typography.ts; switch off the default cross-fade. */
+:root.is-type-switching::view-transition-old(root),
+:root.is-type-switching::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .type-toggle {
+        transition: background-color .3s ease, border-color .3s ease;
+    }
+
+    :root.is-type-switching .type-toggle-face {
+        animation: type-face-in .55s .1s var(--ease-spring) both;
+    }
+
+    @keyframes type-face-in {
+        from { opacity: 0; transform: translateY(120%); }
+    }
+}

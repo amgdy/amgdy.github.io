@@ -8,6 +8,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Weekly rebuild so the GitHub stats on the project cards stay current
+  schedule:
+    - cron: "17 4 * * 1"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -31,14 +35,22 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: "24.x"
+          node-version: "26.x"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Refresh GitHub stats
+        run: npm run stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lint
+        run: npm run lint
+
       - name: Test
-        run: npm test -- --watchAll=false --runInBand
+        run: npm test
 
       - name: Build
         run: npm run build

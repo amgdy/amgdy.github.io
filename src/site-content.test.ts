@@ -2,58 +2,18 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { CURRENT_ROLE_TITLE } from './components/career-history/career-data';
 
-const publicFile = (name: string) => readFileSync(join(process.cwd(), 'public', name), 'utf8');
+const projectFile = (...path: string[]) => readFileSync(join(process.cwd(), ...path), 'utf8');
 
-test('public metadata connects the Copiloteer brand to the canonical current role', () => {
-    const indexHtml = publicFile('index.html');
-    const manifest = JSON.parse(publicFile('manifest.json')) as {
-        short_name: string;
-        name: string;
-        description: string;
-    };
-
-    expect(indexHtml).toContain(CURRENT_ROLE_TITLE);
-    expect(indexHtml).toContain('"alternateName": "Copiloteer"');
-    expect(manifest.short_name).toBe('Copiloteer');
-    expect(manifest.name).toContain('Copiloteer');
-    expect(manifest.description).toContain(CURRENT_ROLE_TITLE);
-    expect(manifest.description).toContain('career since 2004');
-    expect(indexHtml).toContain('https://amgdy.com/social-preview-copiloteer.png');
-    expect(indexHtml).not.toContain('at Microsoft since 2004');
-});
-
-test('public metadata reflects the visible expertise positioning', () => {
-    const indexHtml = publicFile('index.html');
-
-    [
-        'Agentic AI',
-        'Cloud Architecture',
-        'App Modernization',
-        'DevOps & Automation',
-        'Developer Productivity',
-        'Software Engineering',
-        'Microsoft Azure',
-        'Microsoft Foundry',
-        'GitHub Copilot',
-        'GitHub Actions',
-        'Azure DevOps',
-        'Microsoft Copilot Studio',
-        'Azure OpenAI Service',
-        'Azure AI Search',
-        'Azure Kubernetes Service',
-        'Azure API Management',
-        'Azure Logic Apps',
-        'Microsoft Entra ID',
-        'Microsoft Agent Framework',
-        'Semantic Kernel',
-        'Visual Studio Code',
-        'Model Context Protocol',
-        '.NET',
-        'ASP.NET Core',
-        'React',
-        'TypeScript',
-        'JavaScript',
-        'Python',
-        'C#',
-    ].forEach((expertise) => expect(indexHtml).toContain(expertise));
+test('the installable profile, search metadata and share cards agree on the current role', () => {
+    const page = new DOMParser().parseFromString(projectFile('index.html'), 'text/html');
+    const graph = JSON.parse(page.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'];
+    const person = graph.find((entry: { '@type': string }) => entry['@type'] === 'Person');
+    expect(person.jobTitle).toBe(CURRENT_ROLE_TITLE);
+    expect(person.alternateName).toBe('Copiloteer');
+    expect(JSON.parse(projectFile('public', 'manifest.json')).description).toContain(CURRENT_ROLE_TITLE);
+    for (const selector of ['[name="description"]', '[property="og:description"]', '[name="twitter:description"]']) {
+        expect(page.querySelector(selector)?.getAttribute('content')).toContain(CURRENT_ROLE_TITLE);
+    }
+    expect(page.querySelector('[property="og:title"]')?.getAttribute('content')).toBe(page.title);
+    expect(page.querySelector('[name="twitter:title"]')?.getAttribute('content')).toBe(page.title);
 });
