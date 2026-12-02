@@ -17,6 +17,14 @@
   --color-current-end: #f8fffc;
   --color-current-border: #a7cec2;
   --color-lime: #a4ffdb;
+  /* Text and icons on fills that stay bright in both themes (lime, white). */
+  --color-on-light: #101b32;
+  --color-on-accent: #ffffff;
+  --color-chapter: #397c79;
+  --color-focus-violet: #5b4bb7;
+  --color-focus-blue: #1d63c2;
+  --color-header-border: rgba(46, 64, 87, 0.14);
+  --color-link-hover: var(--color-accent-dark);
   --display-font: Georgia, 'Times New Roman', serif;
   --label-font: 'SFMono-Regular', Consolas, monospace;
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -117,6 +125,12 @@ summary {
     --color-current-start: #183a36;
     --color-current-end: #142b2b;
     --color-current-border: #39786b;
+    --color-on-accent: #0b1424;
+    --color-chapter: #5fbfae;
+    --color-focus-violet: #b8a6ff;
+    --color-focus-blue: #8fc1ff;
+    --color-header-border: rgb(164 255 219 / 14%);
+    --color-link-hover: var(--color-accent);
     color-scheme: dark;
   }
 }

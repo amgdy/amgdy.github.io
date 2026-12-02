@@ -13,7 +13,7 @@
   padding: 10px 14px;
   border-radius: 4px;
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-surface-raised);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-150%);
@@ -156,7 +156,7 @@
     .scroll-rocket svg {
       width: 12px;
       height: 12px;
-      color: var(--color-ink);
+      color: var(--color-on-light);
       filter: drop-shadow(0 2px 3px #70acff80);
       animation: rocket-jiggle .5s ease-in-out 8 alternate;
     }
@@ -192,6 +192,7 @@
 
 .scroll-cue:hover {
   background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .scroll-cue:focus-visible {

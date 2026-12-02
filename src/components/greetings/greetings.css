@@ -48,7 +48,7 @@
 .ghost-caret, .ghost-tab { display: none; }
 .greeting-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 22px; }
 .greeting-actions a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: inherit; font-weight: 650; text-decoration: none; }
-.greeting-actions a:first-child { padding: .7rem 1.15rem; background: var(--color-lime); color: var(--color-ink); border-radius: 2rem; }
+.greeting-actions a:first-child { padding: .7rem 1.15rem; background: var(--color-lime); color: var(--color-on-light); border-radius: 2rem; }
 .greeting-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .greeting-actions svg { width: .9em; }
 

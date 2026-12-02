@@ -3,7 +3,7 @@
     top: 0;
     z-index: 40;
     padding-top: env(safe-area-inset-top, 0px);
-    border-bottom: 1px solid rgba(46, 64, 87, 0.14);
+    border-bottom: 1px solid var(--color-header-border);
     background: var(--color-header);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -47,6 +47,13 @@
     color: var(--color-lime);
     font-size: 13px;
     font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+    .navbar-brand-mark {
+        background: var(--color-lime);
+        color: var(--color-on-light);
+    }
 }
 
 .navbar-brand-name {
@@ -119,7 +126,7 @@
 .navbar-social a:hover,
 .navbar-social a:focus-visible {
     background: var(--color-nav-hover);
-    color: var(--color-accent-dark);
+    color: var(--color-link-hover);
 }
 
 .navbar > a:focus-visible, .navbar > :where(nav) a:focus-visible {

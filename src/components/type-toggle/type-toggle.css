@@ -16,6 +16,7 @@
 .type-toggle[aria-pressed="true"] {
     border-color: var(--color-ink);
     background: var(--color-lime);
+    color: var(--color-on-light);
 }
 
 .type-toggle:hover,

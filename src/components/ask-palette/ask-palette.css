@@ -10,6 +10,10 @@
 }
 .ask-trigger:hover, .ask-trigger:focus-visible { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
 .ask-trigger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) {
+    .ask-trigger { border-color: var(--color-border); background: var(--color-surface-raised); }
+    .ask-trigger:hover, .ask-trigger:focus-visible { background: var(--color-nav-hover); border-color: var(--color-accent); }
+}
 
 .ask-palette {
     --ask-top: min(12dvh, 96px);
@@ -39,7 +43,7 @@
 .ask-answer { display: flex; gap: 12px; margin: 14px 14px 4px; padding: 14px 16px; border: 1px solid #a4ffdb40; border-radius: 14px; background: #a4ffdb12; }
 .ask-answer-avatar {
     display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-    background: var(--color-lime); color: var(--color-ink); font-size: 15px;
+    background: var(--color-lime); color: var(--color-on-light); font-size: 15px;
 }
 .ask-answer-question { margin: 0 0 4px; color: #8fa6c2; font: .72rem/1.4 var(--label-font); letter-spacing: .06em; text-transform: uppercase; }
 .ask-answer-text { margin: 0; color: #f3f7f6; line-height: 1.55; min-height: 1.55em; }
@@ -53,10 +57,10 @@
     text-decoration: none; cursor: pointer; user-select: none;
 }
 .ask-option svg { flex: none; color: #7f93ae; }
-.ask-option.is-active { background: #a4ffdb; color: var(--color-ink); }
-.ask-option.is-active svg { color: var(--color-ink); }
+.ask-option.is-active { background: var(--color-lime); color: var(--color-on-light); }
+.ask-option.is-active svg { color: var(--color-on-light); }
 .ask-option-end { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; }
-.ask-option.is-active kbd { border-color: #101b3240; background: #ffffff80; color: var(--color-ink); }
+.ask-option.is-active kbd { border-color: #101b3240; background: #ffffff80; color: var(--color-on-light); }
 .ask-empty { margin: 0; padding: 20px 22px 26px; color: #a9bbd0; }
 .ask-empty a { color: var(--color-lime); font-weight: 600; }
 .ask-hints {
