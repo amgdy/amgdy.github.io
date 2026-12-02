@@ -5,10 +5,12 @@
     max-width: 1240px;
     margin: auto;
     padding: clamp(44px, 6vw, 84px) clamp(20px, 4vw, 56px);
+    padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
     text-align: left;
 }
 .career-spine .eyebrow { color: var(--color-accent); }
-.career-spine > header { align-self: start; position: sticky; top: 100px; }
+.career-spine > header { align-self: start; position: sticky; top: calc(100px + env(safe-area-inset-top, 0px)); }
 .chapter-number {
     display: block; width: fit-content; margin-bottom: 12px; color: #397c79;
     font: italic 4rem/.9 var(--display-font); letter-spacing: -.08em;
@@ -35,9 +37,12 @@
 .career-date span { padding: .2em .5em; border-radius: 2em; background: var(--color-lime); font-size: .73rem; }
 .career-position {
     padding: clamp(14px, 2vw, 24px); border: 1px solid var(--color-border); border-radius: 16px;
-    background: #fff; box-shadow: 0 6px 18px #17263908;
+    background: var(--color-surface-raised); box-shadow: 0 6px 18px #17263908;
 }
-.current-position .career-position { background: linear-gradient(118deg, #e1fbef, #f8fffc 68%); border-color: #a7cec2; }
+.current-position .career-position {
+    background: linear-gradient(118deg, var(--color-current-start), var(--color-current-end) 68%);
+    border-color: var(--color-current-border);
+}
 .career-dot {
     position: absolute; z-index: 1; top: 1px; left: 64px; display: grid; place-items: center; width: 26px; height: 26px;
     background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: 50%; color: var(--color-accent);
@@ -126,7 +131,11 @@
     }
 }
 @media (max-width: 760px) {
-    .career-spine { grid-template-columns: 1fr; padding: 40px 20px; }
+    .career-spine {
+        grid-template-columns: 1fr; padding: 40px 20px;
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
     .career-spine > header { position: static; }
     .chapter-number { float: right; margin: 0; font-size: 3rem; }
     .career-spine-timeline li { grid-template-columns: 40px minmax(0, 1fr); gap: 30px; }

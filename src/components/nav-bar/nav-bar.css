@@ -2,10 +2,11 @@
     position: sticky;
     top: 0;
     z-index: 40;
+    padding-top: env(safe-area-inset-top, 0px);
     border-bottom: 1px solid rgba(46, 64, 87, 0.14);
-    background: rgba(243, 247, 246, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--color-header);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .navbar {
@@ -16,7 +17,9 @@
     min-height: 64px;
     margin: 0 auto;
     max-width: 1200px;
-    padding: 8px 24px;
+    padding-block: 8px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
 }
 
 .navbar > a, .navbar > :where(nav) a {
@@ -31,6 +34,7 @@
     justify-self: start;
     gap: 10px;
     min-height: 44px;
+    min-width: 44px;
 }
 
 .navbar-brand-mark {
@@ -39,7 +43,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--color-ink);
+    background: var(--color-feature-surface);
     color: var(--color-lime);
     font-size: 13px;
     font-weight: 700;
@@ -104,17 +108,17 @@
 
 .navbar-sections a:hover,
 .navbar-sections a:focus-visible {
-    background: #dcece8;
+    background: var(--color-nav-hover);
 }
 
 .navbar-sections a[aria-current="location"] {
-    background: var(--color-ink);
-    color: white;
+    background: var(--color-selected);
+    color: var(--color-selected-contrast);
 }
 
 .navbar-social a:hover,
 .navbar-social a:focus-visible {
-    background: #dcece8;
+    background: var(--color-nav-hover);
     color: var(--color-accent-dark);
 }
 
@@ -128,7 +132,9 @@
         grid-template-columns: auto 1fr auto;
         gap: 2px 8px;
         min-height: 58px;
-        padding: 6px 10px;
+        padding-block: 6px;
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
     }
 
     .navbar-brand {
@@ -159,7 +165,8 @@
     .navbar-sections a {
         justify-content: center;
         gap: 6px;
-        min-height: 38px;
+        min-height: 44px;
+        min-width: 44px;
         flex: 0 1 auto;
         padding: 0 10px;
         font-size: 14px;
@@ -185,6 +192,7 @@
 @media screen and (max-width: 360px) {
     .navbar { column-gap: 4px; padding-inline: 6px; }
     .navbar-sections a { padding-inline: 5px; }
+    .navbar-actions { gap: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .navbar-brand-mark {

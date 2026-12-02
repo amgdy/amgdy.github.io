@@ -1,6 +1,8 @@
 .what-i-do {
     display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: center;
     max-width: 1240px; margin: auto; padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 56px); text-align: left;
+    padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
 }
 .what-i-do .eyebrow { color: var(--color-accent); }
 .what-i-do h2, .region h2 {
@@ -9,7 +11,7 @@
 .focus-areas { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
 .focus-areas li {
     display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--color-border);
-    border-radius: 2rem; background: #fff; color: var(--color-ink); font-size: .9rem; font-weight: 600;
+    border-radius: 2rem; background: var(--color-surface-raised); color: var(--color-ink); font-size: .9rem; font-weight: 600;
     box-shadow: 0 3px 0 #cdd9dc;
 }
 .focus-areas li:nth-child(3n + 1) svg { color: var(--color-accent); }
@@ -100,13 +102,17 @@
     }
 }
 @media (max-width: 760px) {
-    .what-i-do { grid-template-columns: 1fr; padding: 40px 20px; }
+    .what-i-do {
+        grid-template-columns: 1fr; padding: 40px 20px;
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
     .what-i-do .chapter-number { float: right; margin: 0; font-size: 3rem; }
     .agent-run { font-size: .8rem; }
     .agent-run li { grid-template-columns: 1.4em 4.2em minmax(0, 1fr); }
 }
 
 @media (max-width: 480px) {
-    .agent-run-bar button { width: 34px; padding: 0; justify-content: center; }
+    .agent-run-bar button { width: 44px; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
     .agent-run-again { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

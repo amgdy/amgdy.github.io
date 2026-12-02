@@ -1,10 +1,12 @@
 .region {
-    background: radial-gradient(ellipse at 78% 40%, #1c3f5e, transparent 58%), var(--color-ink);
-    color: var(--color-surface); text-align: left;
+    background: radial-gradient(ellipse at 78% 40%, #1c3f5e, transparent 58%), var(--color-feature-surface);
+    color: var(--color-feature-text); text-align: left;
 }
 .region-inner {
     display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); align-items: center;
     max-width: 1240px; margin: auto; padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 56px);
+    padding-left: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
 }
 .region .eyebrow { color: var(--color-lime); }
 .region .chapter-number { color: #6fd3b4; }
@@ -89,7 +91,11 @@
     .region-arc { stroke-dashoffset: 0 !important; }
 }
 @media (max-width: 760px) {
-    .region-inner { grid-template-columns: 1fr; padding: 40px 20px; }
+    .region-inner {
+        grid-template-columns: 1fr; padding: 40px 20px;
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
     .region .chapter-number { float: right; margin: 0; font-size: 3rem; }
     .region-counters { margin-top: 22px; gap: 8px; }
     .region-counters div { padding: 12px 14px; }

@@ -102,6 +102,14 @@ test('provides direct and accessible profile navigation', () => {
   expect(within(socialNavigation).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/amgdy');
 });
 
+test('gives every interactive control an accessible name', () => {
+  render(<App />);
+  const controls = [...screen.getAllByRole('button'), ...screen.getAllByRole('link')];
+  for (const element of controls) {
+    expect(element).toHaveAccessibleName();
+  }
+});
+
 test('marks the visible page section as current in the primary navigation', () => {
   render(<App />);
   const height = vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(2000);

@@ -5,11 +5,23 @@
   --color-accent-dark: #0b514d;
   --color-border: #cdd9dc;
   --color-surface: #f3f7f6;
+  --color-surface-raised: #ffffff;
+  --color-header: rgba(243, 247, 246, 0.84);
+  --color-nav-hover: #dcece8;
+  --color-selected: #101b32;
+  --color-selected-contrast: #ffffff;
+  --color-feature-surface: #101b32;
+  --color-feature-text: #f3f7f6;
+  --color-footer-muted: #cbd6e1;
+  --color-current-start: #e1fbef;
+  --color-current-end: #f8fffc;
+  --color-current-border: #a7cec2;
   --color-lime: #a4ffdb;
   --display-font: Georgia, 'Times New Roman', serif;
   --label-font: 'SFMono-Regular', Consolas, monospace;
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease-out-back: cubic-bezier(.18, 1.25, .4, 1);
+  color-scheme: light;
 }
 
 @supports (animation-timing-function: linear(0, 1)) {
@@ -79,6 +91,36 @@ body {
   background-color: var(--color-surface);
 }
 
+button,
+a,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(19 108 100 / 18%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #edf4f7;
+    --color-ink-soft: #b6c4d2;
+    --color-accent: #74ddc4;
+    --color-accent-dark: #38a28f;
+    --color-border: #3b4a60;
+    --color-surface: #0b1424;
+    --color-surface-raised: #152238;
+    --color-header: rgb(11 20 36 / 84%);
+    --color-nav-hover: #26394d;
+    --color-selected: #a4ffdb;
+    --color-selected-contrast: #101b32;
+    --color-feature-surface: #0d1729;
+    --color-feature-text: #f3f7f6;
+    --color-footer-muted: #cbd6e1;
+    --color-current-start: #183a36;
+    --color-current-end: #142b2b;
+    --color-current-border: #39786b;
+    color-scheme: dark;
+  }
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
@@ -87,6 +129,24 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 720px) {
+  .navbar-brand,
+  .navbar-sections a,
+  .navbar-actions > *,
+  .site-footer a,
+  .employer-link,
+  .career-archive summary,
+  .agent-run-bar button {
+    min-height: 44px;
+  }
+
+  .navbar-brand,
+  .navbar-actions > *,
+  .site-footer a {
+    min-width: 44px;
   }
 }
 
