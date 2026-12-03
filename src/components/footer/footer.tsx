@@ -1,11 +1,11 @@
 import { FaGithub, FaLinkedin, FaStackOverflow } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
+import { useCurrentYear } from '../../hooks/use-current-year';
 import { CountryFlag } from '../country-flag/country-flag';
 import './footer.css';
 
-const currentYear = new Date().getFullYear();
-
 export const Footer = () => {
+    const currentYear = useCurrentYear();
     return (
         <footer className="site-footer">
             <div className="site-footer-inner">

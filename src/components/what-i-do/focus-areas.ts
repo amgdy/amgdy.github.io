@@ -2,7 +2,7 @@ import type { IconType } from 'react-icons';
 import { SiPython, SiTypescript } from 'react-icons/si';
 import { VscAzure, VscCopilot, VscRobot, VscRocket, VscSparkle } from 'react-icons/vsc';
 
-// Mirrors the knowsAbout list in index.html plus the languages of the featured projects.
+// Also feeds knowsAbout in the structured data, llms.txt and the WebMCP profile tool.
 export const FOCUS_AREAS: { name: string; icon: IconType }[] = [
     { name: 'Agentic AI', icon: VscRobot },
     { name: 'Microsoft Foundry', icon: VscSparkle },

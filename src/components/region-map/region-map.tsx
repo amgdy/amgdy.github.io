@@ -1,8 +1,8 @@
 import { CSSProperties, useEffect, useState } from 'react';
 import { githubStats } from '../../data/github-stats';
+import { useCareerYears } from '../../hooks/use-current-year';
 import { useInView } from '../../hooks/use-in-view';
 import { useReducedMotion } from '../../hooks/use-reduced-motion';
-import { getCareerYears } from '../../utils/career-duration';
 import { careerEntries } from '../career-history/career-data';
 import { careerRoles } from '../career-history/career-visual-data';
 import { CountryFlag } from '../country-flag/country-flag';
@@ -42,7 +42,6 @@ const toPercent = ([x, y]: Point): CSSProperties => ({
 });
 
 const COUNTERS = [
-    { label: 'Years in tech', value: getCareerYears() },
     { label: 'Companies', value: new Set(careerEntries.map(entry => entry.company)).size },
     { label: 'Roles', value: careerRoles.length },
     { label: 'Public repos', value: githubStats.user.publicRepos },
@@ -77,6 +76,7 @@ const CountUp = ({ value, run }: { value: number; run: boolean }) => {
 export const Region = () => {
     const [countersRef, countersInView] = useInView<HTMLDListElement>();
     const [mapRef, mapInView] = useInView<HTMLDivElement>();
+    const counters = [{ label: 'Years in tech', value: useCareerYears() }, ...COUNTERS];
 
     return (
         <section id="region" className="region" aria-labelledby="region-heading" tabIndex={-1}>
@@ -87,7 +87,7 @@ export const Region = () => {
                     <h2 id="region-heading">Middle East &amp; Africa</h2>
                     <HeadingSquiggle />
                     <dl ref={countersRef} className="region-counters">
-                        {COUNTERS.map(({ label, value }, index) => (
+                        {counters.map(({ label, value }, index) => (
                             <div key={label} style={{ '--i': index } as CSSProperties}>
                                 <dt>{label}</dt>
                                 <dd><CountUp value={value} run={countersInView} /></dd>

@@ -1,11 +1,11 @@
 // Refreshes src/data/github-stats.json from the GitHub REST API.
-// Repositories are discovered from the project cards so the two never drift.
+// Repositories are discovered from the project list so the two never drift.
 // On any failure the existing snapshot is kept and the script exits 0, so a
 // rate-limited or offline build still ships the last known numbers.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'amgdy';
-const SOURCE = new URL('../src/components/professional-presence/professional-presence.tsx', import.meta.url);
+const SOURCE = new URL('../src/data/projects.ts', import.meta.url);
 const OUTPUT = new URL('../src/data/github-stats.json', import.meta.url);
 
 const headers = {
@@ -25,7 +25,7 @@ try {
     const source = await readFile(SOURCE, 'utf8');
     const pattern = new RegExp(`https://github\\.com/${OWNER}/([\\w.-]+)`, 'g');
     const repos = [...new Set([...source.matchAll(pattern)].map(([, name]) => name))];
-    if (repos.length === 0) throw new Error('no repositories found in the project cards');
+    if (repos.length === 0) throw new Error('no repositories found in the project list');
 
     const user = await getJson(`/users/${OWNER}`);
     const entries = await Promise.all(repos.map(async (name) => {

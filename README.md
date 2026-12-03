@@ -4,7 +4,7 @@
 
 My professional website and the home of **Copiloteer**. I'm the MEA Lead Solution Engineer, AI & Apps at Microsoft. I work with teams across the Middle East and Africa to bring AI apps and agents into production.
 
-[![Ahmed Magdy, Copiloteer](public/social-preview-copiloteer.png)](https://amgdy.com/)
+[![Ahmed Magdy, Copiloteer](public/social-preview-copiloteer.jpg)](https://amgdy.com/)
 
 ## Site Highlights
 
@@ -20,7 +20,9 @@ My professional website and the home of **Copiloteer**. I'm the MEA Lead Solutio
 - An "a." monogram icon in the site's navy and mint, drawn from Newsreader Italic outlines (OFL), so it doesn't depend on installed fonts. Browser tabs get a plain version; the Home Screen, app and Android maskable icons add the orbit rings and satellite dot from the share card.
 - Career timeline with role icons, employer logos, country flags, and earlier roles back to 2004 available on demand
 - Selected GitHub projects with star counts and last-push dates
-- Search and social metadata using Schema.org, Open Graph, and X cards
+- Pre-rendered HTML, so search engines, link previews and AI crawlers read the full page without running JavaScript. The browser then hydrates it and the animations take over.
+- Search, social and AI-agent metadata generated from the same data the page uses: Schema.org JSON-LD (Person, ProfilePage and one SoftwareSourceCode entry per project), Open Graph and X cards with a 1200×630 JPEG under 300 KB, `rel="me"` profile links, a sitemap, and an [llms.txt](https://llmstxt.org/) summary
+- WebMCP tools for in-browser AI agents (see below)
 - Automated testing, production builds, and GitHub Pages deployment
 
 ## Technology
@@ -57,16 +59,27 @@ npm run build
 
 ## Build-time Data
 
-- `npm run stats` refreshes [github-stats.json](src/data/github-stats.json) from the GitHub API. It reads the repository list from the project cards. If the API call fails, it keeps the last snapshot, so builds never fail because of it. Set `GITHUB_TOKEN` to avoid rate limits.
+- `npm run stats` refreshes [github-stats.json](src/data/github-stats.json) from the GitHub API. It reads the repository list from [projects.ts](src/data/projects.ts). If the API call fails, it keeps the last snapshot, so builds never fail because of it. Set `GITHUB_TOKEN` to avoid rate limits.
 - The Region dot map is pre-generated from Natural Earth data and committed. To regenerate it, run:
 
   ```bash
   npm i --no-save topojson-client world-atlas && node scripts/generate-mea-map.mjs
   ```
 
+- `npm run build` finishes with [prerender.mjs](scripts/prerender.mjs). It renders the app to HTML with [entry-server.tsx](src/entry-server.tsx), injects the JSON-LD, and writes `llms.txt` and `sitemap.xml` to `build/`. All three come from [profile.ts](src/data/profile.ts), [projects.ts](src/data/projects.ts) and the career data, so a role change only needs editing there. The last-modified date is the latest commit date.
+
+## WebMCP
+
+[WebMCP](https://github.com/webmachinelearning/webmcp) lets an AI agent running in the browser call tools the page registers instead of scraping it. The site registers four tools in [profile-tools.ts](src/webmcp/profile-tools.ts): `get_profile`, `get_career_history` and `list_open_source_projects` (read-only), and `show_section`, which scrolls to a section. The module loads only when the browser exposes `document.modelContext`. Other browsers don't download it.
+
+WebMCP is still experimental and no browser enables it by default. To try it:
+
+- Locally in Chrome: turn on `chrome://flags/#enable-webmcp-testing`, then call the tools from the [Model Context Tool Inspector](https://chromewebstore.google.com/detail/model-context-tool-inspec/gbpdfapgefenggkahomfgkhfehlcenpd) extension or inspect them in DevTools.
+- For visitors: register amgdy.com for the WebMCP origin trial in [Chrome](https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241) or [Edge](https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a), then add each token to `index.html` as `<meta http-equiv="origin-trial" content="TOKEN">`. GitHub Pages can't set response headers, so the meta tag is the only option.
+
 ## Deployment
 
-Pushes to `main` trigger the [GitHub Actions deployment workflow](.github/workflows/deploy.yml). The workflow installs dependencies, refreshes the GitHub stats, runs the linter and test suite, creates an optimized production build, and deploys it to GitHub Pages. It also runs every Monday at 04:17 UTC so the stats stay current.
+Pushes to `main` trigger the [GitHub Actions deployment workflow](.github/workflows/deploy.yml). The workflow installs dependencies, refreshes the GitHub stats, runs the linter and test suite, creates an optimized, pre-rendered production build, and deploys it to GitHub Pages. After deploying, it pings [IndexNow](https://www.indexnow.org/) so Bing, Yandex and other participating engines recrawl the site. The key file is `public/d4e88cd7d86a4b67794f92004c019991.txt`. It also runs every Monday at 04:17 UTC so the stats stay current.
 
 Production site: [https://amgdy.com](https://amgdy.com/)
 

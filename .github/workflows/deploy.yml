@@ -71,3 +71,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # Tells Bing (whose index Copilot and ChatGPT search draw on), Yandex and others the page changed.
+      # The key is public by design; it must match public/<key>.txt.
+      - name: Ping IndexNow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: d4e88cd7d86a4b67794f92004c019991
+        run: |
+          curl -fsS -o /dev/null -w "IndexNow responded %{http_code}\n" \
+            "https://api.indexnow.org/indexnow?url=https%3A%2F%2Famgdy.com%2F&key=${INDEXNOW_KEY}"

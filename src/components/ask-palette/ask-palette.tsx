@@ -1,12 +1,13 @@
-import { CSSProperties, KeyboardEvent, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react';
+import { CSSProperties, KeyboardEvent, useEffect, useEffectEvent, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { IconType } from 'react-icons';
 import { FaFont, FaGithub, FaHashtag, FaLinkedin, FaRegCommentDots } from 'react-icons/fa';
 import { FaArrowUpRightFromSquare, FaMagnifyingGlass, FaXTwitter } from 'react-icons/fa6';
 import { VscSparkleFilled } from 'react-icons/vsc';
+import { PROFILE, profileLink } from '../../data/profile';
 import { prefersReducedMotion, useReducedMotion } from '../../hooks/use-reduced-motion';
 import { toggleTypography } from '../../hooks/use-typography';
 import { CAREER_START_YEAR, getCareerYears } from '../../utils/career-duration';
-import { careerEntries, CURRENT_ROLE_TITLE } from '../career-history/career-data';
+import { careerEntries } from '../career-history/career-data';
 import { careerRoles } from '../career-history/career-visual-data';
 import { WAVE_EVENT } from '../greetings/greetings';
 import { FOCUS_AREAS } from '../what-i-do/focus-areas';
@@ -21,14 +22,13 @@ type Command = { id: string; group: Group; label: string; keywords: string; icon
     | { kind: 'typography' }
 );
 
-const LINKEDIN = 'https://www.linkedin.com/in/ahmedmagdy';
 const companies = new Set(careerEntries.map(entry => entry.company)).size;
 
 const COMMANDS: Command[] = [
     { id: 'what', group: 'Ask', label: 'What do you do?', keywords: 'role job work microsoft', icon: FaRegCommentDots, kind: 'answer',
-        answer: `${CURRENT_ROLE_TITLE} at Microsoft. I help engineering teams across the Middle East and Africa bring AI apps and agents into production.` },
+        answer: `${PROFILE.jobTitle} at ${PROFILE.employer.name}. I help ${PROFILE.helps}.` },
     { id: 'where', group: 'Ask', label: 'Where are you based?', keywords: 'location city country riyadh saudi egypt', icon: FaRegCommentDots, kind: 'answer',
-        answer: 'Riyadh, Saudi Arabia. Originally from Egypt.' },
+        answer: `${PROFILE.city}, ${PROFILE.country}. Originally from ${PROFILE.origin}.` },
     { id: 'stack', group: 'Ask', label: "What's your stack?", keywords: 'skills tools tech languages', icon: FaRegCommentDots, kind: 'answer',
         answer: `${FOCUS_AREAS.map(area => area.name).join(', ')}.` },
     { id: 'years', group: 'Ask', label: 'How long have you been in tech?', keywords: 'experience years career', icon: FaRegCommentDots, kind: 'answer',
@@ -38,9 +38,9 @@ const COMMANDS: Command[] = [
     { id: 'region', group: 'Go to', label: 'Region', keywords: 'map middle east africa mea', icon: FaHashtag, kind: 'jump', target: 'region' },
     { id: 'career', group: 'Go to', label: 'Career', keywords: 'timeline history', icon: FaHashtag, kind: 'jump', target: 'career' },
     { id: 'work', group: 'Go to', label: 'Open source', keywords: 'projects github repos work', icon: FaHashtag, kind: 'jump', target: 'work' },
-    { id: 'linkedin', group: 'Links', label: 'LinkedIn', keywords: 'contact connect message', icon: FaLinkedin, kind: 'link', href: LINKEDIN },
-    { id: 'github', group: 'Links', label: 'GitHub', keywords: 'code repos', icon: FaGithub, kind: 'link', href: 'https://github.com/amgdy' },
-    { id: 'x', group: 'Links', label: 'X', keywords: 'twitter', icon: FaXTwitter, kind: 'link', href: 'https://x.com/amgdy' },
+    { id: 'linkedin', group: 'Links', label: 'LinkedIn', keywords: 'contact connect message', icon: FaLinkedin, kind: 'link', href: profileLink('LinkedIn') },
+    { id: 'github', group: 'Links', label: 'GitHub', keywords: 'code repos', icon: FaGithub, kind: 'link', href: profileLink('GitHub') },
+    { id: 'x', group: 'Links', label: 'X', keywords: 'twitter', icon: FaXTwitter, kind: 'link', href: profileLink('X') },
     { id: 'typography', group: 'Theme', label: 'Switch typography', keywords: 'font type theme segoe editorial design',
         icon: FaFont, kind: 'typography' },
 ];
@@ -51,7 +51,11 @@ const matches = (command: Command, query: string) => {
     return query.toLowerCase().split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
 };
 
-const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgent);
+const subscribeToPlatform = () => () => undefined;
+// Pre-rendered HTML shows Ctrl K; Apple devices switch to ⌘K right after hydration.
+const useShortcutLabel = () =>
+    useSyncExternalStore(subscribeToPlatform, () => (isMac() ? '⌘K' : 'Ctrl K'), () => 'Ctrl K');
 
 const TypedAnswer = ({ text }: { text: string }) => {
     const reduced = useReducedMotion();
@@ -83,7 +87,7 @@ export const AskPalette = () => {
     const resultsRef = useRef<HTMLDivElement>(null);
     const returnFocus = useRef<HTMLElement | null>(null);
     const baseId = useId();
-    const shortcut = isMac() ? '⌘K' : 'Ctrl K';
+    const shortcut = useShortcutLabel();
 
     const results = useMemo(() => COMMANDS.filter(command => matches(command, query)), [query]);
     const activeCommand = results[Math.min(active, results.length - 1)];
@@ -236,7 +240,7 @@ export const AskPalette = () => {
                         </div>
                         {!results.length && (
                             <p className="ask-empty">
-                                No match yet. <a href={LINKEDIN} target="_blank" rel="noreferrer">Ask me on LinkedIn</a>
+                                No match yet. <a href={profileLink('LinkedIn')} target="_blank" rel="noreferrer">Ask me on LinkedIn</a>
                             </p>
                         )}
                     </div>
